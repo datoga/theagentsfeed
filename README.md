@@ -63,7 +63,7 @@ To sponsor, email [info@theagentsfeed.com](mailto:info@theagentsfeed.com?subject
 
 Content is data in this repo, versioned in git, public and auditable. There is no database, no auth, and no backend in v1.
 
-A GitHub Action republishes the site once an hour, via a Vercel Deploy Hook, so the feeds stay fresh even when no new item was pushed that hour. See `.github/workflows/hourly-republish.yml` for setup: it needs the `VERCEL_DEPLOY_HOOK_URL` secret in the repo.
+A GitHub Action checks every 30 minutes, via a Vercel Deploy Hook, and republishes only if `main` changed since the last check. If nothing changed, it does nothing. See `.github/workflows/republish.yml` for setup: it needs the `VERCEL_DEPLOY_HOOK_URL` secret in the repo.
 
 ```mermaid
 flowchart LR
