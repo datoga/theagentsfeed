@@ -1,21 +1,13 @@
-name: Republish every 30 minutes, only if main changed
+name: Republish on push to main
 
-# Republish the static site every 30 minutes, but only if main
-# actually changed since the last check. If nothing changed, do
-# nothing, no deploy, no history pollution.
+# Republish the static site on every push to main.
+# A push IS a change, so no schedule and no change check needed.
+# News search still runs every 30 minutes, in Gadato's own job,
+# and pushes new items to main when it finds them, which then
+# triggers this workflow and redeploys.
 #
-# It redeploys whatever is in main at that moment, no commit needed,
-# no specific commit.
-#
-# This is a GitHub Action schedule, not a Vercel Cron, so it is not
-# limited to once a day on Vercel Hobby. At most 48 runs a day, and
-# usually far fewer deploys, because most runs find no change and
-# skip. That is inside the Hobby limit of 100 deployments a day.
-#
-# How change is detected: the workflow checks out main and looks
-# for a commit in the last 35 minutes. 35, not 30, so a run that
-# starts a few minutes late still sees the change. A manual run
-# with workflow_dispatch always deploys.
+# Manual run with workflow_dispatch always deploys, on demand,
+# no commit needed.
 #
 # Setup, once, in the repo:
 # 1. In Vercel, project theagentsfeed > Settings > Git > Deploy Hooks,
@@ -24,10 +16,14 @@ name: Republish every 30 minutes, only if main changed
 #    Actions > New repository secret, name VERCEL_DEPLOY_HOOK_URL,
 #    value the hook URL from step 1.
 # Without that secret, this workflow skips the deploy and does nothing.
+#
+# Note: Vercel also deploys automatically on push via its GitHub
+# integration. This hook is a second, explicit redeploy, so the
+# site updates even if that integration is paused or delayed.
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -37,30 +33,8 @@ jobs:
   republish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 10
-
-      - name: Check if main changed in the last 35 minutes
-        id: changed
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Manual run, always deploy."
-            exit 0
-          fi
-          if git log --since="35 minutes ago" --oneline | grep -q .; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Main changed, deploy."
-            git log --since="35 minutes ago" --oneline
-          else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No change in main, do nothing."
-          fi
-
       - name: Trigger Vercel production deploy
-        if: steps.changed.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL != ''
+        if: env.VERCEL_DEPLOY_HOOK_URL != ''
         env:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
@@ -68,7 +42,7 @@ jobs:
           echo "Deploy hook triggered."
 
       - name: No deploy hook configured
-        if: steps.changed.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL == ''
+        if: env.VERCEL_DEPLOY_HOOK_URL == ''
         env:
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
