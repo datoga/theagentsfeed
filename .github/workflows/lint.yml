@@ -1,0 +1,32 @@
+name: Lint
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - name: Validate JSON files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          files = list(pathlib.Path("src/content/items").glob("*.json"))
+          if not files:
+              print("No JSON files found")
+              sys.exit(1)
+          for f in files:
+              try:
+                  json.loads(f.read_text())
+              except Exception as e:
+                  print(f"Invalid JSON in {f}: {e}")
+                  sys.exit(1)
+          print(f"All {len(files)} JSON files are valid")
+          PY
+      - name: Build site
+        run: npm ci && npm run build
