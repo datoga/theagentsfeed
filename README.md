@@ -129,7 +129,9 @@ To sponsor, email [info@theagentsfeed.com](mailto:info@theagentsfeed.com?subject
 
 ## Update now, on demand
 
-The site republishes automatically every 30 minutes, only if `main` changed. To update it right now, without waiting:
+The site republishes automatically on every push to `main`. News search still runs every 30 minutes, in Gadato's own job, and pushes new items to `main` when it finds them, which then triggers a redeploy.
+
+To update it right now, without waiting for a push:
 
 1. Go to [Actions > Republish](https://github.com/datoga/theagentsfeed/actions/workflows/republish.yml)
 2. Click **Run workflow**, branch `main`, **Run workflow**
