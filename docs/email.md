@@ -1,5 +1,10 @@
 # Email: status and tracking
 
+## Status, 2027-01-01 09:56
+- Daily send, once a day at 07:00 CET, everything published that day, all items, with website, feed, llms.txt, RSS, and agents.md links in the email. Script scripts/send-daily-email.mjs, workflow .github/workflows/send-daily-email.yml, cron 0 6 * * * UTC, state docs/email-last-send.json. Resend does not do daily sends on its own, so the workflow does it.
+- First subscriber for testing: gadato@muse.ai, to verify delivery. Add it to the Resend Audience once the Audience exists.
+- Free tier: 100 emails/day, 3,000/month. When there are 100 subscribers, pay, for now 0.
+
 ## Status, 2027-01-01 09:45
 - Sending is NOT implemented yet. There is no automatic daily email, no subscriber list in production, and no Resend API key in the GitHub repo yet.
 - What exists: a subscribe link by email to info@theagentsfeed.com, a Resend model in docs, and a notify-pr workflow that needs a RESEND_API_KEY secret to email Gadato on new PRs.
