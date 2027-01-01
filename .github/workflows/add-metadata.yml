@@ -1,26 +1,38 @@
-name: Add metadata for new items
+name: Add metadata
 on:
-  push:
+  pull_request:
     branches: [main]
-    paths: ["src/content/items/*.json"]
+    paths:
+      - "src/content/items/*.json"
+  workflow_dispatch:
 jobs:
   metadata:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
       - name: Generate metadata files
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          node scripts/generate-metadata.mjs
+        run: node scripts/generate-metadata.mjs
       - name: Commit metadata
+        if: github.event_name == 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/content/meta/
           git diff --cached --quiet || git commit -m "Add metadata for new items [skip ci]"
           git push
+      - name: Upload metadata artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata
+          path: src/content/meta/
