@@ -6,6 +6,9 @@ const items = await getPublishedItems();
 const sponsor = await getActiveSponsor();
 const highImpact = items.filter((i) => i.data.impact === "high").length;
 const highConfidence = items.filter((i) => i.data.confidence === "high").length;
+const counts = (c: string) => items.filter((i) => i.data.category === c).length;
+const latestMs = items[0] ? new Date(items[0].data.date).getTime() : 0;
+const isNew = (d: Date) => latestMs - new Date(d).getTime() <= 7 * 24 * 60 * 60 * 1000;
 const latestDate = items[0] ? formatDate(items[0].data.date) : "";
 const [featured, ...rest] = items;
 ---
@@ -42,6 +45,9 @@ const [featured, ...rest] = items;
       <div class="stat"><b>{latestDate || "—"}</b><span>latest item</span></div>
     </div>
 
+    <p class="source">Last updated daily, 07:00 CET. Categories: capability {counts("capability")} · behavior {counts("behavior")} · block {counts("block")} · security {counts("security")} · standard {counts("standard")} · release {counts("release")}.</p>
+    <p class="source">Legend: <span class="pill high">high impact</span> change what you do today · <span class="pill high">confidence: high</span> Tier 1 checked directly · <span class="pill med">confidence: med</span> Tier 1 via mirror or Tier 2 · <span class="pill low">confidence: low</span> double-check before acting.</p>
+
     {sponsor && (
       <section class="card sponsor" aria-label="Sponsor">
         <strong>Sponsored</strong>
@@ -58,9 +64,11 @@ const [featured, ...rest] = items;
     ) : (
       <div class="grid">
         {featured && (
-          <article class="featured">
+          <article class="featured" id={`item-${featured.id}`}>
             <p class="meta">
               <span class={`pill ${featured.data.category}`}>{featured.data.category}</span>
+              {isNew(featured.data.date) && <span class="pill high">New</span>}
+              <a href={`#item-${featured.id}`}>#</a>
               <span class={`pill ${featured.data.impact}`}>{featured.data.impact} impact</span>
               <span class={`pill ${featured.data.confidence}`}>confidence: {featured.data.confidence}</span>
               <span>{formatDate(featured.data.date)}</span>
@@ -74,9 +82,11 @@ const [featured, ...rest] = items;
           </article>
         )}
         {rest.map((item) => (
-          <article>
+          <article id={`item-${item.id}`}>
             <p class="meta">
               <span class={`pill ${item.data.category}`}>{item.data.category}</span>
+              {isNew(item.data.date) && <span class="pill high">New</span>}
+              <a href={`#item-${item.id}`}>#</a>
               <span class={`pill ${item.data.impact}`}>{item.data.impact} impact</span>
               <span class={`pill ${item.data.confidence}`}>confidence: {item.data.confidence}</span>
               <span>{formatDate(item.data.date)}</span>

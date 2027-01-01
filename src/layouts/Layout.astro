@@ -36,10 +36,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
         --soft: #f9fafb;
         --radius: 14px;
       }
+      @media (prefers-color-scheme: dark) {
+        :root { --ink: #f3f4f6; --muted: #9ca3af; --line: #374151; --accent: #60a5fa; --bg: #111827; --soft: #1f2937; }
+        header.top { background: rgba(17,24,39,0.92); }
+        article { background: #1f2937; }
+        article.featured { background: #000; border-color: #000; }
+        .hero-img { box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+      }
       * { box-sizing: border-box; }
       body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--bg); padding: 8px 16px; }
+      .skip:focus { left: 8px; top: 8px; z-index: 20; }
+      @media print {
+        header.top, .feeds, .tabs { display: none; }
+        article { break-inside: avoid; box-shadow: none; }
+        a::after { content: " (" attr(href) ")"; font-size: 11px; }
+      }
       header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); z-index: 10; }
       header.top .wrap { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
       header.top img { width: 38px; height: 38px; border-radius: 10px; }
@@ -114,6 +129,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     </style>
   </head>
   <body>
+    <a class="skip" href="#latest">Skip to latest items</a>
     <header class="top">
       <div class="wrap">
         <img src="/assets/logo.webp" alt="The Agents Feed logo" width="38" height="38" />
@@ -128,12 +144,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     </header>
     <slot />
     <footer>
-      <span>The Agents Feed — free, token-optimised, always with a source.</span>
+      <span>Made by <a href="https://datoga.es">David Torres Garrigós</a> — <a href="https://datoga.es">datoga.es</a>. The Agents Feed is free, token-optimised, always with a source.</span>
       <a href="/llms.txt">llms.txt</a>
       <a href="/feed.json">JSON</a>
       <a href="/rss.xml">RSS</a>
       <a href="/agents.md">Agents</a>
+      <a href="/sitemap-index.xml">Sitemap</a>
       <a href="https://github.com/datoga/theagentsfeed">GitHub</a>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>
