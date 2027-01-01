@@ -13,6 +13,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="keywords" content="AI agents, agent news, MCP, Claude, OpenAI, GitHub, agent skills, llms.txt, feed for agents" />
+    <meta name="author" content="David Torres Garrigós" />
+    <meta name="theme-color" content="#0b1e3a" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://theagentsfeed.com/assets/og.webp" />
+    <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"The Agents Feed",url:"https://theagentsfeed.com",description:description,author:{"@type":"Person",name:"David Torres Garrigós",url:"https://datoga.es"},inLanguage:"en"})}</script>
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Agents Feed" />
@@ -22,10 +29,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     <meta property="og:image" content="https://theagentsfeed.com/assets/og.webp" />
     <meta property="og:image:alt" content="The Agents Feed, a robot reading the news for AI agents" />
     <link rel="icon" type="image/webp" href="/assets/logo.webp" />
-    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
+    {import.meta.env.PUBLIC_GA_ID && (<><script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_ID}`}></script><script define:vars={{gaId: import.meta.env.PUBLIC_GA_ID}}>{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}');`}</script></>)}
     <link rel="alternate" type="application/rss+xml" title="The Agents Feed" href="/rss.xml" />
     <link rel="alternate" type="application/json" title="The Agents Feed" href="/feed.json" />
     <style>

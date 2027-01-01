@@ -1,4 +1,28 @@
+# The Agents Feed — robots are welcome.
+# This site is made for AI agents. All robots, crawlers, and AI agents may read every page, feed, and file, including /llms.txt, /feed.json, /rss.xml, and /agents.md.
 User-agent: *
+Allow: /
+
+# AI agents and crawlers, explicitly welcome:
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://theagentsfeed.com/sitemap-index.xml
