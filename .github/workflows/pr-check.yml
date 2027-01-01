@@ -1,0 +1,63 @@
+name: PR check, news only
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only new news items, no edits
+        run: |
+          # Files changed in this PR, against main
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "Changed files: $CHANGED"
+          for f in $CHANGED; do
+            case "$f" in
+              src/content/items/*.json)
+                # Must be a new file, not an edit to an existing item
+                if git cat-file -e origin/main:"$f" 2>/dev/null; then
+                  echo "REJECTED: editing an existing news item is only allowed by the maintainer: $f"
+                  exit 1
+                fi
+                ;;
+              *)
+                echo "REJECTED: community PRs may only add a news item in src/content/items/*.json, not: $f"
+                exit 1
+                ;;
+            esac
+          done
+          echo "OK: only new news items"
+      - name: Validate JSON and spam dictionary
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          banned = ["porn", "xxx", "casino", "viagra", "cialis", "crypto giveaway", "double your", "free money", "onlyfans", "escort", "betting bonus", "affiliate", "discount code", "sponsored", "buy now", "limited offer"]
+          for f in pathlib.Path("src/content/items").glob("*.json"):
+              # only check files changed in this PR, via git diff
+              import subprocess
+              changed = subprocess.run(["git","diff","--name-only","origin/main...HEAD"], capture_output=True, text=True).stdout.split()
+              if str(f) not in changed:
+                  continue
+              d = json.loads(f.read_text())
+              for field in ["date","category","impact","confidence","title","what","action","source","status"]:
+                  if field not in d:
+                      print(f"REJECTED: {f} missing field {field}"); sys.exit(1)
+              if d["category"] not in ["capability","behavior","block","security","standard","release"]:
+                  print(f"REJECTED: {f} bad category"); sys.exit(1)
+              if d["impact"] not in ["high","med","low"] or d["confidence"] not in ["high","med","low"]:
+                  print(f"REJECTED: {f} bad impact or confidence"); sys.exit(1)
+              if not d["source"].startswith("https://"):
+                  print(f"REJECTED: {f} source must be a full https:// URL"); sys.exit(1)
+              text = (d["title"] + " " + d["what"] + " " + d["action"] + " " + d["source"]).lower()
+              for word in banned:
+                  if word in text:
+                      print(f"REJECTED: {f} contains banned word: {word}"); sys.exit(1)
+          print("OK: JSON valid, no banned words")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: npm ci && npm run build

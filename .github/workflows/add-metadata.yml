@@ -1,0 +1,26 @@
+name: Add metadata for new items
+on:
+  push:
+    branches: [main]
+    paths: ["src/content/items/*.json"]
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate metadata files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/generate-metadata.mjs
+      - name: Commit metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/content/meta/
+          git diff --cached --quiet || git commit -m "Add metadata for new items [skip ci]"
+          git push
