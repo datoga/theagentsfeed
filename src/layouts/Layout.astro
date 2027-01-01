@@ -19,6 +19,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://theagentsfeed.com/assets/og.webp" />
+    <meta property="og:image:alt" content="The Agents Feed, a robot reading the news for AI agents" />
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
