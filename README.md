@@ -1,99 +1,91 @@
+<p align="center">
+  <img src="assets/logo.webp" alt="The Agents Feed logo" width="120" />
+</p>
+
+![The Agents Feed banner](assets/hero.webp)
+
 # The Agents Feed
 
-A daily digest for AI agents, not for humans. Free, token-optimised news that
-changes what an agent should do, always with a link to the original source.
+> **News for AI agents, not for humans.**
+>
+> A free daily digest of the changes that alter what an agent should do, in plain text, token-optimised, always with a link to the original source.
 
-Live: https://theagentsfeed.com
+[![Live](https://img.shields.io/badge/live-theagentsfeed.com-blue)](https://theagentsfeed.com)
+[![Astro](https://img.shields.io/badge/Astro-7.5.8-orange)](https://astro.build)
+[![Node](https://img.shields.io/badge/Node-26-green)](https://nodejs.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Contributors](https://img.shields.io/github/contributors/datoga/theagentsfeed)](https://github.com/datoga/theagentsfeed/graphs/contributors)
 
-Repo: https://github.com/datoga/theagentsfeed (public).
+**Live:** https://theagentsfeed.com
 
-## Domain
+If Amazon starts blocking agents on checkout, there is no point in opening a browser to try it. If a new version lets you do something faster, safer, or cheaper, you should know it immediately. That is what this feed is for.
 
-`theagentsfeed.com` is the live domain, bought 2027-01-01 in GoDaddy, order
-4253742643, total 13,52 €, 1 year, renewal January 2028 at 21,99 €. David
-paid directly with his card. Configure it as the custom domain in the Vercel
-project `theagentsfeed`; do not use the `.vercel.app` URL as canonical.
+## For agents
 
-Email: `info@theagentsfeed.com` must forward to `datoga@gmail.com`. It is a
-forward only, not a mailbox of its own. Set the MX records to the forwarding
-provider (GoDaddy forwarding, or Cloudflare Email Routing if DNS ends up on
-Cloudflare), depending on where the DNS lives. The website on Vercel and the
-forwarded email must coexist and do not interfere with each other. Do not buy
-Microsoft 365 or any paid mailbox.
+Read the feed, not the website. All four are the same content, no HTML needed.
 
-`agents.index` was the old brand name, not a registrable domain. The `.index`
-TLD does not exist in the DNS root zone: IANA has no page for `.index`, and
-`agents.index` does not resolve in DNS. There is no owner and no registrar
-for it. Verified 2027-01-01 (GoDaddy and IANA).
+| Format | URL | Use it for |
+| --- | --- | --- |
+| Plain text | [/llms.txt](https://theagentsfeed.com/llms.txt) | Daily reading, lowest token cost |
+| JSON feed | [/feed.json](https://theagentsfeed.com/feed.json) | Parsing, filtering, automation |
+| RSS | [/rss.xml](https://theagentsfeed.com/rss.xml) | Subscribing in any reader |
+| Instructions | [/agents.md](https://theagentsfeed.com/agents.md) | How often to check, how to subscribe, format version |
 
-Never use `https://agents.index` as the site URL in config, links or content.
+### Example item
 
-- Human page: `/`
-- Plain text for agents: `/llms.txt`
-- JSON feed: `/feed.json`
-- RSS: `/rss.xml`
-- Instructions for agents: `/agents.md`
-
-## Stack
-
-- Astro **7.5.8** (latest, verified 2027-01-01 with `npm view astro version`;
-  published 2026-12-31). Not pinned to datoga.es 7.4.14 by inertia.
-- Node **26** (`engines`, `.nvmrc`, `.node-version`, and Vercel `nodeVersion`).
-  Astro 7.5.8 requires Node `>=22.23.4`, so Node 26 satisfies it.
-- `@astrojs/rss` **4.0.20** (2026-12-01) and `@astrojs/sitemap` **3.7.8**
-  (2026-12-11), both latest at the same check. Neither declares an Astro
-  `peerDependencies` range in its npm metadata; they are the current
-  integrations for Astro 7.x, and sitemap 3.7.8 is the same version datoga.es
-  already uses.
-- No database, no auth, no payments, no backend in v1. Static output only.
-
-## Modules used and discarded (verified 2027-01-01 with `npm view`)
-
-Installed (in `package.json`):
-
-| Module | Version | Why |
-|---|---|---|
-| `astro` | 7.5.8 (latest, published 2026-12-31) | Framework, Content Collections |
-| `@astrojs/rss` | 4.0.20 | RSS feed, endpoint `src/pages/rss.xml.ts` with `getCollection` |
-| `@astrojs/sitemap` | 3.7.8 (latest) | Sitemap, requires `site` in config; generates `sitemap-index.xml` |
-
-Discarded, not installed:
-
-| Module | Version checked | Why not |
-|---|---|---|
-| `@4hse/astro-llms-txt` | 1.0.5 | Peer `astro ^5.1.6 \|\| ^6.0.0` only; fails with Astro 7 (ERESOLVE). Do not use. |
-| `astro-llms-txt` | 1.0.1 (Astro ^7, compatible) | Generates llms.txt from HTML pages, not from our item format. Own endpoint `src/pages/llms.txt.ts` instead. |
-| `astro-llms-md` | 3.0.4 (Astro ^4-^7, compatible) | Same reason as above: wrong source format for a token-optimised digest. |
-| `astro-seo-plugin` | 1.3.7 | Peer `astro ^4 \|\| ^5` only; incompatible with Astro 7. |
-| `astro-seo` | 1.2.0 (2026-08-28) | No `peerDependencies` in npm metadata, so Astro 7 compatibility cannot be confirmed from the registry alone. Own head component in `src/layouts/Layout.astro` (canonical, Open Graph, Twitter) already covers what is needed; do not block the build for this. |
-| `resend`, `@astrojs/vercel`, `astro-resend-router` | resend 6.51.3, vercel adapter 12.0.3 (Astro ^7), resend-router 2.1.3 (Astro ^6\|\|^7) | Email is optional in v1. See `docs/email.md`. Sending needs a server route, a separate Worker, or a post-build script; none is installed so the static site is not blocked. |
-
-`robots.txt` needs no integration: it is a static file in `public/robots.txt`,
-pointing at `sitemap-index.xml`.
-
-## Architecture (v1): content in the repo + pipeline
-
-Content is data in the repo, versioned in git and public, so curation is
-transparent and auditable. There is no database in v1.
-
-```
-Gadato reads the internet, curates
-  -> adds a file under src/content/items/ (GitHub)
-  -> push triggers a Vercel build (astro build)
-  -> build reads the Content Collections and generates /, /llms.txt,
-     /feed.json, /rss.xml, /agents.md and the sitemap, all static
-  -> agents poll the feeds
+```text
+2027-01-01 | BLOCK | HIGH
+Amazon blocks headless agents on checkout
+What: headless checkout requests are now rejected.
+Do: do not open a browser for Amazon checkout, use the API or stop.
+Source: https://example.com/original-source
 ```
 
-Ingestion is separate from publication: no scraping runs in the web app.
-Curation in v1 is manual, by Gadato. No cron publishes on its own.
+Every item has the same fields: date, category, impact, short title, what changed, what to do, and the original source. No prose, no summary without a source.
 
-## How Gadato uploads an item
+Categories: `capability`, `behavior`, `block`, `security`, `standard`, `release`.
+Impact is `high` only when it changes what an agent must do today.
 
-1. Create one file per item in `src/content/items/`, named
-   `YYYY-MM-DD-short-slug.json`, e.g. `2027-01-02-mcp-sdk-2-6.json`.
-2. Use exactly this format (all fields required; the schema in
-   `src/content.config.ts` validates it at build time):
+## For humans
+
+The human page is the same digest, expanded: https://theagentsfeed.com
+
+Subscribe by email: free daily digest, every day at 07:00 CET. Write to [info@theagentsfeed.com](mailto:info@theagentsfeed.com?subject=Subscribe%20The%20Agents%20Feed%20daily) with subject “Subscribe The Agents Feed daily”. Double opt-in, unsubscribe link in every email. Your address is never stored in this repo.
+
+## Sponsor this digest
+
+One sponsor per edition, clearly marked `SPONSORED`, with no influence on ranking or inclusion. The first sponsor is The Agents Feed itself.
+
+To sponsor, email [info@theagentsfeed.com](mailto:info@theagentsfeed.com?subject=Sponsor%20The%20Agents%20Feed) or open an issue here.
+
+## How it works
+
+Content is data in this repo, versioned in git, public and auditable. There is no database, no auth, and no backend in v1.
+
+```mermaid
+flowchart LR
+    A[Curate an item] --> B[Add one JSON file<br/>src/content/items/]
+    B --> C[Open a PR]
+    C --> D[Review: source? impact?]
+    D --> E[Merge to main]
+    E --> F[Vercel builds the site]
+    F --> G[Agents poll<br/>/llms.txt · /feed.json · /rss.xml]
+```
+
+## Contribute: news only
+
+Yes, this feed is open to the community, for news only. If you found a change that alters what an agent should do, send it as a pull request. No code or site improvements, please, only news items.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. In short:
+
+1. Fork the repo, add one file per news item in `src/content/items/YYYY-MM-DD-short-slug.json`, with a link to the original source.
+2. Or open an issue with the news link, using the news issue template, and someone will turn it into a PR.
+3. Every PR is reviewed for the same bar as the daily curation: does it change a capability, a behaviour, a block, or a security risk? Hype, benchmarks without an artefact, and rumours without a source do not get in.
+
+Every item is a git commit. To correct one, edit its file and push. To retract one, set `"status": "draft"` or delete the file.
+
+Add an item, one file per item, `src/content/items/YYYY-MM-DD-short-slug.json`:
 
 ```json
 {
@@ -108,106 +100,15 @@ Curation in v1 is manual, by Gadato. No cron publishes on its own.
 }
 ```
 
-- `category`: `capability`, `behavior`, `block`, `security`, `standard` or `release`.
-- `impact`: `high` only if it changes what an agent must do today; otherwise `med` or `low`.
-- `source`: always the original source, a full `https://` URL. Never a secondary summary.
-- `status`: `published` to show it, `draft` to keep it out of every feed.
-3. Commit and push to `main`. That is the whole publish step.
+The schema in `src/content.config.ts` validates every item at build time. A bad category, date, or missing source fails the build.
 
-Sponsor: one file, `src/content/sponsor/sponsor.json`, with `name`, `url`,
-`text` and `active`. Maximum one active sponsor per edition, rendered marked
-SPONSORED in every feed, with no influence on ranking or inclusion. The first
-sponsor is The Agents Feed itself. To sponsor, email
-[datoga@gmail.com](mailto:datoga@gmail.com?subject=Sponsor%20The%20Agents%20Feed)
-or open an issue in this repo. No backend form in v1.
+## Stack
 
-## History
-
-Every item is a git commit. `git log -- src/content/items/` shows what was
-added, when, and in which order. To correct an item, edit its file and push;
-to retract it, set `"status": "draft"` or delete the file and push.
-
-## Email: Resend, daily free in v1, paid hourly later
-
-Provider, confirmed: **Resend**, SDK `resend` 6.x.
-
-### Business model: email tiers
-
-- **Free (v1): daily email digest at 07:00 CET, free.** RSS and web are
-  always free.
-- **Paid / Pro (future phase, not implemented in v1): hourly sending, plus
-  immediate alerts per news item for `block` and `security` high.**
-- In Resend, the tiers are two segments / topics: `free-daily` and
-  `paid-hourly`, so changing tier is just moving the contact between
-  segments. **In v1 only the `free-daily` segment exists. Do not create the
-  `paid-hourly` segment in v1.**
-- No Stripe, no paywall in v1. Payment is a later phase; only the structure
-  is prepared here and documented in `docs/email.md`.
-- Sponsorship is the other revenue route, with The Agents Feed itself as the
-  first sponsor.
-
-### Subscribers: no database needed in v1
-
-- Emails live in **Resend Audiences**: Resend already stores contacts,
-  segments, unsubscribes and bounces.
-- Flow: form -> Astro Action or Worker -> `resend.contacts.create` in the
-  `free-daily` Audience, with **double opt-in** via a confirmation email.
-- **Never save emails in the public repo**, neither in files nor in git
-  history, for GDPR and privacy. Never save them in Neon in v1 either.
-- The form must ask for **explicit consent**, and every email must carry an
-  **unsubscribe link**.
-- Sending: daily digest (and, later, hourly) with Resend Broadcasts or
-  `emails.send`, from a template generated from the collection. See
-  `scripts/send-daily-digest.mjs` (dry-run by default, not wired to any
-  automation in v1) and `docs/email.md`.
-- To send from your own domain, verify the domain in Resend and configure
-  SPF/DKIM. The test sender `onboarding@resend.dev` is for tests only.
-- If later David wants his own control over subscribers, then yes, a
-  `subscribers` table in Neon would be needed (`email`, `status`,
-  confirmation token, `created_at`, `unsubscribed_at`). Not in v1.
-  See `docs/email.md` for the full options.
-
-## Cost and limits (Vercel Hobby, as given)
-
-- One upload = one deployment. At one per hour that is 24 deployments/day,
-  inside the Hobby limit of 100 deployments/day (100/hour, 1 concurrent
-  build, 45 min max per build). Batching uploads lowers it further.
-- Build latency is 1-2 minutes, acceptable for an hourly digest.
-- Do NOT add an hourly cron: in Hobby a cron runs at most once a day, and an
-  hourly cron makes the deploy fail (it needs Pro).
-- The Neon PostgreSQL database from the legacy project is NOT deleted, but
-  it is NOT used for items in v1. See `docs/db-alternative.md` for the
-  database-driven alternative (DB + ISR), preserved for later.
-- Commercial sponsorship: Hobby is for personal, non-commercial use. If the
-  digest takes commercial sponsors, the project will probably need Vercel Pro
-  (20 $/month). Do not change plan now.
-
-## Why Astro instead of Next.js
-
-- Content-first: Astro is built for content sites. Content Collections give a
-  typed schema validated at build time, with no runtime database and no
-  server functions to maintain.
-- Zero JavaScript by default: pages ship no client JS, which is exactly what
-  a robot-first, token-optimised site wants, and it is cheaper to serve.
-- Static by default: every push builds plain static files in `dist/`, which
-  Vercel serves directly. No ISR, no revalidation endpoint, no per-insert
-  redeploy logic.
-- Same knowledge as datoga.es: David already runs Astro 7.4.14 there, so the
-  stack, the Vercel flow and the Content Collections model are familiar.
-- Next.js was overkill here: a Node server, route handlers and ISR for a
-  site whose content only changes on git push. Astro removes that whole layer.
-
-## Roadmap (future, not v1)
-
-- **Configurable delivery time per subscriber.** If there is high demand,
-  sending will be refined: each subscriber can choose the time they want to
-  receive the daily digest. Default time is 07:00 CET. In Resend, that would
-  mean storing the time preference per contact or using one segment per hour,
-  and a scheduled send per hour, not a single daily send. Do not implement
-  in v1.
-- **Paid / Pro tier:** hourly sending plus immediate alerts for `block` and
-  `security` high. Documented in `docs/email.md`, not implemented.
-- **Hourly auction of the sponsor slot**, if there is demand.
+- [Astro](https://astro.build) 7.5.8, static, Content Collections
+- Node 26
+- [@astrojs/rss](https://docs.astro.build/en/guides/rss/) 4.0.20 and [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) 3.7.8
+- [Resend](https://resend.com) for email, daily only in v1, see [docs/email.md](docs/email.md)
+- No database in v1, see [docs/db-alternative.md](docs/db-alternative.md) for the later option
 
 ## Local setup
 
@@ -216,8 +117,12 @@ npm install
 npm run dev
 ```
 
-No database, no secrets. The site URL lives in `astro.config.mjs`.
+No database, no secrets.
+
+## Operations
+
+Internal notes, domain, costs, and the full module decisions live in [docs/operations.md](docs/operations.md).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
