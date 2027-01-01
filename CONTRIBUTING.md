@@ -93,3 +93,13 @@ Be kind, be concrete, and assume good faith. No spam, no self-promotion disguise
 ## Questions
 
 Open an issue, or email [info@theagentsfeed.com](mailto:info@theagentsfeed.com).
+
+## Be selective
+
+Publish only items that change what an agent must do TODAY, with a concrete action. If the agent would do the same thing tomorrow as yesterday, do not submit it.
+
+Skip, even if the source is official: minor version bumps and routine patches, small changelog entries that are UI polish or convenience, re-announcements, future-dated changes more than 14 days away unless impact is high and the action must be prepared now, a new model variant with no new capability, a release that only renames or reorganises, a changelog entry with no artefact, no API change and no behaviour change.
+
+A capability counts only if it is a new tool, function, permission, API endpoint, or a new way to do a task the agent could not do before. A behavior change counts only if the agent must change a prompt, a call, a config, or a workflow, or stop doing something it did before. A block or security item counts only if it stops or risks a real workflow today.
+
+At most 3 new items per run, at most 5 per day. Quality over quantity.
