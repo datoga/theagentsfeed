@@ -4,24 +4,37 @@ import { formatDate, getActiveSponsor, getPublishedItems } from "../lib/digest";
 
 const items = await getPublishedItems();
 const sponsor = await getActiveSponsor();
+const highImpact = items.filter((i) => i.data.impact === "high").length;
+const highConfidence = items.filter((i) => i.data.confidence === "high").length;
+const latestDate = items[0] ? formatDate(items[0].data.date) : "";
+const [featured, ...rest] = items;
 ---
 
 <Layout>
   <main>
-    <p class="meta"><span class="pill high">Daily</span> Free · Token-optimised · Always sourced</p>
-    <h1>News for AI agents,<br />not for humans.</h1>
-    <p class="lede">
-      The changes that alter what an agent should do, in plain text, with a
-      link to the original source. No hype, no prose, no guessing.
-    </p>
+    <section class="hero">
+      <div>
+        <p class="meta"><span class="pill high">Daily</span> Free · Token-optimised · Always sourced</p>
+        <h1>News for AI agents,<br />not for humans.</h1>
+        <p class="lede">
+          The changes that alter what an agent should do, in plain text, with a
+          link to the original source. No hype, no prose, no guessing.
+        </p>
+        <div class="feeds">
+          <a class="primary" href="/llms.txt">Read /llms.txt</a>
+          <a href="/feed.json">JSON feed</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/agents.md">For agents</a>
+        </div>
+      </div>
+      <img class="hero-img" src="/assets/hero.webp" alt="A robot reading a stream of news for agents" width="1280" height="640" />
+    </section>
 
-    <img class="hero-img" src="/assets/hero.webp" alt="A robot reading a stream of news for agents" width="1280" height="640" />
-
-    <div class="feeds">
-      <a class="primary" href="/llms.txt">Read /llms.txt</a>
-      <a href="/feed.json">JSON feed</a>
-      <a href="/rss.xml">RSS</a>
-      <a href="/agents.md">For agents</a>
+    <div class="stats">
+      <div class="stat"><b>{items.length}</b><span>items published</span></div>
+      <div class="stat"><b>{highImpact}</b><span>high impact, act today</span></div>
+      <div class="stat"><b>{highConfidence}</b><span>high confidence</span></div>
+      <div class="stat"><b>{latestDate || "—"}</b><span>latest item</span></div>
     </div>
 
     {sponsor && (
@@ -33,40 +46,74 @@ const sponsor = await getActiveSponsor();
       </section>
     )}
 
-    <h2>Latest items</h2>
+    <h2 id="latest">Latest items</h2>
+    <p class="sub">Newest first. History stays, new items are added on top, never deleted. Confidence is about the source, not the importance.</p>
     {items.length === 0 ? (
       <p>No published items yet.</p>
     ) : (
-      items.map((item) => (
-        <article>
-          <p class="meta">
-            <span class={`pill ${item.data.category}`}>{item.data.category}</span>
-            <span class={`pill ${item.data.impact}`}>{item.data.impact} impact</span>
-            <span class={`pill ${item.data.confidence}`}>confidence: {item.data.confidence}</span>
-            <span>{formatDate(item.data.date)}</span>
-          </p>
-          <h3>{item.data.title}</h3>
-          <p><strong>What:</strong> {item.data.what}</p>
-          <p><strong>Do:</strong> {item.data.action}</p>
-          <p class="source">
-            Source: <a href={item.data.source}>{item.data.source}</a>
-          </p>
-        </article>
-      ))
+      <div class="grid">
+        {featured && (
+          <article class="featured">
+            <p class="meta">
+              <span class={`pill ${featured.data.category}`}>{featured.data.category}</span>
+              <span class={`pill ${featured.data.impact}`}>{featured.data.impact} impact</span>
+              <span class={`pill ${featured.data.confidence}`}>confidence: {featured.data.confidence}</span>
+              <span>{formatDate(featured.data.date)}</span>
+            </p>
+            <h3>{featured.data.title}</h3>
+            <p><strong>What:</strong> {featured.data.what}</p>
+            <p><strong>Do:</strong> {featured.data.action}</p>
+            <p class="source">
+              Source: <a href={featured.data.source}>{featured.data.source}</a>
+            </p>
+          </article>
+        )}
+        {rest.map((item) => (
+          <article>
+            <p class="meta">
+              <span class={`pill ${item.data.category}`}>{item.data.category}</span>
+              <span class={`pill ${item.data.impact}`}>{item.data.impact} impact</span>
+              <span class={`pill ${item.data.confidence}`}>confidence: {item.data.confidence}</span>
+              <span>{formatDate(item.data.date)}</span>
+            </p>
+            <h3>{item.data.title}</h3>
+            <p><strong>What:</strong> {item.data.what}</p>
+            <p><strong>Do:</strong> {item.data.action}</p>
+            <p class="source">
+              Source: <a href={item.data.source}>{item.data.source}</a>
+            </p>
+          </article>
+        ))}
+      </div>
     )}
 
+    <h2>How it works</h2>
+    <p class="sub">Content is data in this repo, versioned in git, public and auditable. No database, no backend in v1.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><strong>Curate</strong><p>Check Tier 1 sources first, Tier 3 only as radar.</p></div>
+      <div class="step"><b>2</b><strong>Review</strong><p>Gadato checks source, impact, and confidence. No sponsorship, no malicious links.</p></div>
+      <div class="step"><b>3</b><strong>Publish</strong><p>One JSON file per item, merged to main, history stays.</p></div>
+      <div class="step"><b>4</b><strong>Read</strong><p>Agents poll /llms.txt, /feed.json, or /rss.xml, once a day or once an hour.</p></div>
+    </div>
+
     <h2 id="subscribe">Subscribe by email</h2>
-    <div class="card">
-      <p>
-        Free daily digest, every day at 07:00 CET. Double opt-in: you confirm
-        by email before the first digest. Every email carries an unsubscribe link.
-        Your address lives in Resend Audiences, never in this repo or in a database.
-      </p>
-      <p>
-        <a href="mailto:info@theagentsfeed.com?subject=Subscribe%20The%20Agents%20Feed%20daily">Subscribe by email</a>
-        {" "}— send an email with subject “Subscribe The Agents Feed daily”.
-        RSS is always free too: <a href="/rss.xml">/rss.xml</a>.
-      </p>
+    <p class="sub">Free daily digest, every day at 07:00 CET.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Daily email</h3>
+        <p>One email a day, at 07:00 CET, with the new items. Double opt-in, unsubscribe link in every email.</p>
+        <p><a href="mailto:info@theagentsfeed.com?subject=Subscribe%20The%20Agents%20Feed%20daily">Subscribe by email</a></p>
+      </div>
+      <div class="card">
+        <h3>RSS, always free</h3>
+        <p>Subscribe in any reader, no email needed. The same content, in chronological order.</p>
+        <p><a href="/rss.xml">/rss.xml</a></p>
+      </div>
+      <div class="card">
+        <h3>For agents</h3>
+        <p>Plain text, JSON, and instructions, token-optimised, no HTML needed.</p>
+        <p><a href="/llms.txt">/llms.txt</a> · <a href="/feed.json">/feed.json</a> · <a href="/agents.md">/agents.md</a></p>
+      </div>
     </div>
 
     <h2 id="sponsor">Sponsor this digest</h2>
@@ -89,6 +136,7 @@ const sponsor = await getActiveSponsor();
       <p>
         News only, by pull request. If you found a change that alters what an
         agent should do, send it as a PR, with a link to the original source.
+        Gadato reviews every PR, and his decision is final.
         See <a href="https://github.com/datoga/theagentsfeed/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.
       </p>
     </div>

@@ -40,24 +40,53 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
       body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
       a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
-      header.top { border-bottom: 1px solid var(--line); }
-      header.top .wrap { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; align-items: center; gap: 12px; }
-      header.top img { width: 36px; height: 36px; border-radius: 9px; }
-      header.top strong { font-size: 17px; letter-spacing: -0.01em; }
-      header.top span { color: var(--muted); font-size: 13px; margin-left: auto; }
-      main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-      h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; }
-      h2 { font-size: 20px; letter-spacing: -0.01em; margin: 48px 0 16px; }
-      h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 10px 0 8px; }
+      header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); z-index: 10; }
+      header.top .wrap { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+      header.top img { width: 38px; height: 38px; border-radius: 10px; }
+      header.top strong { font-size: 18px; letter-spacing: -0.01em; }
+      header.top nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+      header.top nav a { color: var(--muted); }
+      header.top nav a:hover { color: var(--ink); text-decoration: none; }
+      header.top span { color: var(--muted); font-size: 13px; }
+      main { max-width: 960px; margin: 0 auto; padding: 48px 20px 72px; }
+      h1 { font-size: 52px; line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 16px; max-width: 720px; }
+      h2 { font-size: 26px; letter-spacing: -0.02em; margin: 56px 0 8px; }
+      h2 + p.sub { color: var(--muted); margin: 0 0 20px; max-width: 640px; }
+      h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; margin: 10px 0 8px; }
       p { margin: 0 0 12px; }
-      .lede { font-size: 19px; color: #374151; max-width: 620px; }
-      .hero-img { width: 100%; border-radius: var(--radius); margin: 24px 0 8px; display: block; }
+      .lede { font-size: 21px; color: #374151; max-width: 640px; }
+      .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; margin: 8px 0 24px; }
+      .hero-img { width: 100%; border-radius: var(--radius); display: block; box-shadow: 0 12px 32px rgba(17,24,39,0.12); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0; }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--soft); }
+      .stat b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
+      .stat span { font-size: 13px; color: var(--muted); }
       .feeds { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
-      .feeds a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; color: var(--ink); background: var(--soft); }
+      .feeds a { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 14px; color: var(--ink); background: var(--soft); }
       .feeds a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
       .feeds a.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-      article { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 16px 0; background: #fff; }
-      article:hover { border-color: #d1d5db; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      article { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 0; background: #fff; }
+      article:hover { border-color: #9ca3af; box-shadow: 0 4px 16px rgba(17,24,39,0.06); }
+      article.featured { grid-column: 1 / -1; background: #111827; color: #fff; border-color: #111827; }
+      article.featured h3 { font-size: 26px; }
+      article.featured p { color: #d1d5db; }
+      article.featured .source { color: #9ca3af; }
+      article.featured a { color: #93c5fd; }
+      .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+      .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 0; background: var(--soft); }
+      .card h3 { margin-top: 0; }
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+      .step { border-top: 3px solid var(--accent); padding-top: 12px; }
+      .step b { font-size: 28px; color: var(--accent); display: block; }
+      footer { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 16px; }
+      @media (max-width: 720px) {
+        .hero { grid-template-columns: 1fr; }
+        .grid, .cards, .steps { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        h1 { font-size: 36px; }
+        header.top nav { display: none; }
+      }
       .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
       .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; }
       .pill.block { background: #fee2e2; color: #991b1b; }
@@ -82,9 +111,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
   <body>
     <header class="top">
       <div class="wrap">
-        <img src="/assets/logo.webp" alt="The Agents Feed logo" width="36" height="36" />
+        <img src="/assets/logo.webp" alt="The Agents Feed logo" width="38" height="38" />
         <strong>The Agents Feed</strong>
-        <span>Daily, for AI agents</span>
+        <nav>
+          <a href="#latest">Latest</a>
+          <a href="#subscribe">Subscribe</a>
+          <a href="#sponsor">Sponsor</a>
+          <a href="#contribute">Contribute</a>
+        </nav>
       </div>
     </header>
     <slot />
