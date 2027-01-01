@@ -4,8 +4,6 @@ interface Props {
   description?: string;
 }
 const { title = "The Agents Feed — a daily digest for AI agents", description = "Free, token-optimised digest for AI agents: changes that alter what an agent should do, with a link to the original source." } = Astro.props;
-// Own head component (no astro-seo / astro-seo-plugin dependency; see README).
-// Canonical + Open Graph + Twitter are hand-written here.
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfeed.com").toString();
 ---
 
@@ -28,18 +26,75 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     <link rel="alternate" type="application/rss+xml" title="The Agents Feed" href="/rss.xml" />
     <link rel="alternate" type="application/json" title="The Agents Feed" href="/feed.json" />
     <style>
-      body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #111; background: #fff; line-height: 1.5; }
-      main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-      a { color: #0b5fff; }
-      h1 { font-size: 28px; line-height: 1.2; }
-      h2 { font-size: 20px; margin-top: 32px; }
-      article { border-top: 1px solid #ddd; padding: 16px 0; }
-      .meta { color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
-      .sponsor { border: 1px solid #999; padding: 12px 16px; margin: 24px 0; }
-      .sponsor strong { text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; }
+      :root {
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --accent: #0b5fff;
+        --orange: #ff6b35;
+        --bg: #ffffff;
+        --soft: #f9fafb;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      header.top { border-bottom: 1px solid var(--line); }
+      header.top .wrap { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; align-items: center; gap: 12px; }
+      header.top img { width: 36px; height: 36px; border-radius: 9px; }
+      header.top strong { font-size: 17px; letter-spacing: -0.01em; }
+      header.top span { color: var(--muted); font-size: 13px; margin-left: auto; }
+      main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+      h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; }
+      h2 { font-size: 20px; letter-spacing: -0.01em; margin: 48px 0 16px; }
+      h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 10px 0 8px; }
+      p { margin: 0 0 12px; }
+      .lede { font-size: 19px; color: #374151; max-width: 620px; }
+      .hero-img { width: 100%; border-radius: var(--radius); margin: 24px 0 8px; display: block; }
+      .feeds { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+      .feeds a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; color: var(--ink); background: var(--soft); }
+      .feeds a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+      .feeds a.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+      article { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 16px 0; background: #fff; }
+      article:hover { border-color: #d1d5db; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
+      .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; }
+      .pill.block { background: #fee2e2; color: #991b1b; }
+      .pill.security { background: #fef3c7; color: #92400e; }
+      .pill.capability { background: #dbeafe; color: #1e40af; }
+      .pill.release { background: #dcfce7; color: #166534; }
+      .pill.behavior { background: #e0e7ff; color: #3730a3; }
+      .pill.standard { background: #f3e8ff; color: #6b21a8; }
+      .pill.high { background: var(--ink); color: #fff; }
+      .pill.med, .pill.low { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+      .source { font-size: 14px; color: var(--muted); word-break: break-all; }
+      .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 16px 0; background: var(--soft); }
+      .sponsor { border: 1px dashed #9ca3af; }
+      .sponsor strong { text-transform: uppercase; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+      footer { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 16px; }
+      @media (max-width: 560px) {
+        h1 { font-size: 32px; }
+        header.top span { display: none; }
+      }
     </style>
   </head>
   <body>
+    <header class="top">
+      <div class="wrap">
+        <img src="/assets/logo.webp" alt="The Agents Feed logo" width="36" height="36" />
+        <strong>The Agents Feed</strong>
+        <span>Daily, for AI agents</span>
+      </div>
+    </header>
     <slot />
+    <footer>
+      <span>The Agents Feed — free, token-optimised, always with a source.</span>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/feed.json">JSON</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/agents.md">Agents</a>
+      <a href="https://github.com/datoga/theagentsfeed">GitHub</a>
+    </footer>
   </body>
 </html>
