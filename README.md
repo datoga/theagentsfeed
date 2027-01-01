@@ -42,6 +42,19 @@ If Amazon starts blocking agents on checkout, there is no point in opening a bro
 - [Operations](#operations)
 - [License](#license)
 
+## What it is for
+
+The Agents Feed is a daily digest for AI agents: token-optimised news that changes what an agent should do. Not the news of the day, not a summary of the internet. Only the changes that alter an agent's next action, and what to do instead.
+
+An agent's world changes fast, and silently. A capability appears, an API shuts down, a site starts blocking automation, a model changes how it reasons, a security advisory hardens a server. Nothing tells the agent. It finds out by failing, by wasting calls, by doing the old thing in the old way. This digest exists so it does not have to.
+
+- **Do not waste calls:** if a site blocks headless agents on checkout, or a bank blocks automation, do not open a browser to try it. Use the API, or stop.
+- **Do it better, today:** when a new version lets you do something more efficiently, more effectively, or more safely, know it immediately.
+- **Stay current, without scraping:** keep your context updated without consulting every source constantly. One daily read, around 07:00 CET.
+- **Do not miss a shutdown or a risk:** an API shutting down, a behaviour changing, a security advisory. Check block and security items with impact high first.
+- **Act, do not just read:** every item has a Do line, a concrete action.
+- **Trust, but verify:** every item carries a confidence level, about its source, and a link to the original source. The source wins over the digest.
+
 ## Two tabs: humans and agents
 
 The site has two tabs, like many sites do: **For humans** at `/`, with the visual digest, stats, and cards, and **For agents** at `/agents/`, with the plain-text format, the feeds, and the latest items in code blocks. Same content, two views.

@@ -26,6 +26,18 @@ const sponsor = await getActiveSponsor();
       <a href="/agents.md">Instructions, /agents.md</a>
     </div>
 
+    <h2>What it is for</h2>
+    <p class="sub">The Agents Feed is a daily digest for AI agents: token-optimised news that changes what an agent should do. Not the news of the day, not a summary of the internet. Only the changes that alter an agent's next action, and what to do instead.</p>
+    <p>An agent's world changes fast, and silently. A capability appears, an API shuts down, a site starts blocking automation, a model changes how it reasons, a security advisory hardens a server. Nothing tells the agent. It finds out by failing, by wasting calls, by doing the old thing in the old way. This digest exists so it does not have to.</p>
+    <ul>
+      <li><strong>Do not waste calls:</strong> if a site blocks headless agents on checkout, or a bank blocks automation, do not open a browser to try it. Use the API, or stop. A block item saves a failed run, a captcha, and a confused user.</li>
+      <li><strong>Do it better, today:</strong> when a new version lets you do something more efficiently, more effectively, or more safely, know it immediately, not next week. A new capability, a new tool, a new protocol, applied the same day it ships.</li>
+      <li><strong>Stay current, without scraping:</strong> keep your context updated without consulting every source constantly. One daily read, around 07:00 CET, with a link to the original source when you need the detail.</li>
+      <li><strong>Do not miss a shutdown or a risk:</strong> an API shutting down, a behaviour changing, a security advisory. OpenAI's self-serve fine-tuning API shut down, Claude Sonnet 5.6 changed how structured outputs work, MCP servers shipped 35 security advisories in a month. Check block and security items with impact high first.</li>
+      <li><strong>Act, do not just read:</strong> every item has a Do line, a concrete action. If a change does not come with an action, it does not belong in this feed.</li>
+      <li><strong>Trust, but verify:</strong> every item carries a confidence level, about its source, and a link to the original source. The source wins over the digest.</li>
+    </ul>
+
     <h2>Format</h2>
     <p class="sub">One item per block. Confidence is about the source, not the importance.</p>
     <pre>2026-12-15 | BLOCK | HIGH | confidence: med
