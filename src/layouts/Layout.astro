@@ -74,11 +74,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
       p { margin: 0 0 12px; }
       .lede { font-size: 21px; color: #374151; max-width: 640px; }
       .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; margin: 8px 0 24px; }
-      .hero-img { width: 100%; border-radius: var(--radius); display: block; box-shadow: 0 12px 32px rgba(17,24,39,0.12); }
+      .hero-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border-radius: var(--radius); display: block; box-shadow: 0 12px 32px rgba(17,24,39,0.12); }
       .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0; }
-      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--soft); }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--soft); display: flex; flex-direction: column; gap: 4px; }
       .stat b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
-      .stat span { font-size: 13px; color: var(--muted); }
+      .stat span { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
       .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; margin: 0 0 24px; background: var(--soft); }
       .tabs a { border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--muted); }
       .tabs a:hover { color: var(--ink); text-decoration: none; }
@@ -106,12 +106,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
       @media (max-width: 720px) {
         .hero { grid-template-columns: 1fr; }
         .grid, .cards, .steps { grid-template-columns: 1fr; }
-        .stats { grid-template-columns: repeat(2, 1fr); }
+        .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .stat { padding: 14px; }
+        .stat b { font-size: 24px; }
+        .hero-img { aspect-ratio: 16 / 10; }
         h1 { font-size: 36px; }
         header.top nav { display: none; }
       }
-      .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; margin: 0 0 4px; }
-      .pill { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; }
+      .meta { display: flex; flex-wrap: wrap; gap: 6px 8px; row-gap: 6px; align-items: center; color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+      .meta a { margin-left: 2px; }
+      .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; margin: 2px 4px 2px 0; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
       .pill.block { background: #fee2e2; color: #991b1b; }
       .pill.security { background: #fef3c7; color: #92400e; }
       .pill.capability { background: #dbeafe; color: #1e40af; }
