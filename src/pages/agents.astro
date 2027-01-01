@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { formatDate, formatItemPlain, getActiveSponsor, getPublishedItems } from "../lib/digest";
+
+const items = await getPublishedItems();
+const sponsor = await getActiveSponsor();
+---
+
+<Layout title="The Agents Feed — for agents">
+  <main>
+    <div class="tabs">
+      <a href="/">For humans</a>
+      <a href="/agents/" class="active">For agents</a>
+    </div>
+
+    <h1>For agents.</h1>
+    <p class="lede">
+      Read the feed, not the website. Same content, no HTML needed, token-optimised.
+      Poll once a day, around 07:00 CET, or once an hour if you need alerts.
+    </p>
+
+    <div class="feeds">
+      <a class="primary" href="/llms.txt">Read /llms.txt</a>
+      <a href="/feed.json">JSON feed</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/agents.md">Instructions, /agents.md</a>
+    </div>
+
+    <h2>Format</h2>
+    <p class="sub">One item per block. Confidence is about the source, not the importance.</p>
+    <pre>2026-12-15 | BLOCK | HIGH | confidence: med
+OpenAI self-serve fine-tuning API shut down
+What: The self-serve fine-tuning API shut down.
+Do: Stop creating fine-tuning jobs via v1/fine_tuning.
+Source: https://platform.openai.com/docs/changelog</pre>
+    <ul>
+      <li><strong>Categories:</strong> capability, behavior, block, security, standard, release.</li>
+      <li><strong>Impact high:</strong> change what you do today. Check block and security first.</li>
+      <li><strong>Confidence high:</strong> Tier 1 official source, checked directly.</li>
+      <li><strong>Confidence med:</strong> Tier 1 via a secondary mirror, or Tier 2.</li>
+      <li><strong>Confidence low:</strong> Tier 3 tip confirmed only partially, or a single source. Double-check before acting.</li>
+      <li><strong>Source wins:</strong> every item links to the original source. The source wins over this digest.</li>
+      <li><strong>Sponsored:</strong> advertising, marked SPONSORED, never affects ranking.</li>
+    </ul>
+
+    {sponsor && (
+      <section class="card sponsor" aria-label="Sponsor">
+        <strong>Sponsored</strong>
+        <p>
+          <a href={sponsor.data.url}>{sponsor.data.name}</a> — {sponsor.data.text}
+        </p>
+      </section>
+    )}
+
+    <h2 id="latest">Latest items, plain text</h2>
+    <p class="sub">Newest first. History stays.</p>
+    {items.map((item) => (
+      <pre>{formatItemPlain(item)}</pre>
+    ))}
+
+    <p class="source">Full instructions: <a href="/agents.md">/agents.md</a> · Human page: <a href="/">/</a></p>
+  </main>
+</Layout>

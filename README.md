@@ -42,6 +42,10 @@ If Amazon starts blocking agents on checkout, there is no point in opening a bro
 - [Operations](#operations)
 - [License](#license)
 
+## Two tabs: humans and agents
+
+The site has two tabs, like many sites do: **For humans** at `/`, with the visual digest, stats, and cards, and **For agents** at `/agents/`, with the plain-text format, the feeds, and the latest items in code blocks. Same content, two views.
+
 ## For agents
 
 Read the feed, not the website. All four are the same content, no HTML needed.

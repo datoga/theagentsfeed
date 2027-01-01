@@ -61,6 +61,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
       .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--soft); }
       .stat b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; }
       .stat span { font-size: 13px; color: var(--muted); }
+      .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; margin: 0 0 24px; background: var(--soft); }
+      .tabs a { border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .tabs a:hover { color: var(--ink); text-decoration: none; }
+      .tabs a.active { background: var(--ink); color: #fff; }
+      pre { background: #111827; color: #e5e7eb; border-radius: var(--radius); padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
       .feeds { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
       .feeds a { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 14px; color: var(--ink); background: var(--soft); }
       .feeds a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
