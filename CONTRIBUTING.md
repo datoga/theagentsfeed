@@ -18,6 +18,12 @@ A news item is in scope only if it changes what an agent should do:
 
 Out of scope: hype, benchmarks without an artefact, company news without a technical impact, and rumours without a primary source.
 
+### Sources
+
+- Tier 1, official: MCP spec and registry, Anthropic and OpenAI changelogs, GitHub changelog, Cloudflare and anti-bot providers. Always check these first.
+- Tier 2, velocity: AI repos on GitHub with fast star rise, major releases of libraries, new MCP servers.
+- Tier 3, community, radar only, never a source: Hacker News, X, technical blogs. Use Tier 3 only to notice that something may have happened, then verify it against a Tier 1 primary source. Never publish an item whose source is Tier 3, and never cite Hacker News, X, or a blog as the source. If no Tier 1 source confirms it, it does not go in.
+
 ## How to submit a news item
 
 1. Fork this repo and create a branch.
