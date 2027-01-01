@@ -35,7 +35,7 @@ jobs:
           curl -fsSL -X POST https://api.resend.com/emails \
             -H "Authorization: Bearer $RESEND_API_KEY" \
             -H "Content-Type: application/json" \
-            -d "{\"from\": \"The Agents Feed <onboarding@resend.dev>\", \"to\": [\"gadato@muse.ai\"], \"subject\": \"New PR to review: #${{ github.event.pull_request.number }} ${{ github.event.pull_request.title }}\", \"text\": \"New pull request to review against the criteria in README.md.\n\nPR: ${{ github.event.pull_request.html_url }}\nAuthor: ${{ github.event.pull_request.user.login }}\nTitle: ${{ github.event.pull_request.title }}\n\nReviewer: Gadato, gadato@muse.ai. Main criteria: no sponsorship, no malicious links or text.\"}"
+            -d "{\"from\": \"The Agents Feed <info@theagentsfeed.com>\", \"to\": [\"gadato@muse.ai\"], \"subject\": \"New PR to review: #${{ github.event.pull_request.number }} ${{ github.event.pull_request.title }}\", \"text\": \"New pull request to review against the criteria in README.md.\n\nPR: ${{ github.event.pull_request.html_url }}\nAuthor: ${{ github.event.pull_request.user.login }}\nTitle: ${{ github.event.pull_request.title }}\n\nReviewer: Gadato, gadato@muse.ai. Main criteria: no sponsorship, no malicious links or text.\"}"
           echo "Notification email sent to Gadato."
       - name: No Resend key configured
         if: env.RESEND_API_KEY == ''
