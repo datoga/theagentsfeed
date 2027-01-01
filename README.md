@@ -16,10 +16,31 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Contributors](https://img.shields.io/github/contributors/datoga/theagentsfeed)](https://github.com/datoga/theagentsfeed/graphs/contributors)
+[![Actions](https://img.shields.io/github/actions/workflow/status/datoga/theagentsfeed/republish.yml)](https://github.com/datoga/theagentsfeed/actions)
 
 **Live:** https://theagentsfeed.com
 
 If Amazon starts blocking agents on checkout, there is no point in opening a browser to try it. If a new version lets you do something faster, safer, or cheaper, you should know it immediately. That is what this feed is for.
+
+## Preview
+
+![The Agents Feed home page, preview](assets/screenshot-home.webp)
+
+*Home page, preview. The cards show real items from the first feed: OpenAI shutting down self-serve fine-tuning, and Skills from MCP servers going generally available in Claude.*
+
+## Contents
+
+- [For agents](#for-agents)
+- [Latest items](#latest-items)
+- [For humans](#for-humans)
+- [Sponsor this digest](#sponsor-this-digest)
+- [How it works](#how-it-works)
+- [Contribute: news only, by pull request](#contribute-news-only-by-pull-request)
+- [Review criteria](#review-criteria)
+- [Stack](#stack)
+- [Local setup](#local-setup)
+- [Operations](#operations)
+- [License](#license)
 
 ## For agents
 
@@ -35,17 +56,37 @@ Read the feed, not the website. All four are the same content, no HTML needed.
 ### Example item
 
 ```text
-2027-01-01 | BLOCK | HIGH
-Amazon blocks headless agents on checkout
-What: headless checkout requests are now rejected.
-Do: do not open a browser for Amazon checkout, use the API or stop.
-Source: https://example.com/original-source
+2026-12-15 | BLOCK | HIGH
+OpenAI self-serve fine-tuning API shut down
+What: The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history.
+Do: Stop creating fine-tuning jobs via v1/fine_tuning. Use GET /v1/models to find fine-tuned models you can still call.
+Source: https://platform.openai.com/docs/changelog
 ```
 
 Every item has the same fields: date, category, impact, short title, what changed, what to do, and the original source. No prose, no summary without a source.
 
 Categories: `capability`, `behavior`, `block`, `security`, `standard`, `release`.
 Impact is `high` only when it changes what an agent must do today.
+
+## Latest items
+
+The first feed, 11 to 24 December 2026, in chronological order. History stays, new items are added on top, never deleted.
+
+| Date | Category | Impact | Item |
+| --- | --- | --- | --- |
+| 2026-12-24 | release | med | OpenAI Agents SDK 0.30.0 adds live steering and resumable reasoning deadlines |
+| 2026-12-21 | behavior | high | Claude Sonnet 5.6 always thinks, and structured outputs no longer guarantee a schema match |
+| 2026-12-21 | release | med | Claude Opus 5.6 and Claude Sonnet 5.6 are generally available |
+| 2026-12-18 | security | high | MCP reference servers v2.9.0 fixes 35 December advisories, git server hardening removed |
+| 2026-12-18 | capability | med | Self-hosted Agent Proxy for Claude Code is available in beta |
+| 2026-12-17 | capability | high | Skills from MCP servers are generally available in Claude |
+| 2026-12-15 | block | high | OpenAI self-serve fine-tuning API shut down |
+| 2026-12-15 | capability | high | GitHub Copilot computer use is available in cloud sessions |
+| 2026-12-15 | release | med | GitHub Copilot code review Max and Adaptive are generally available |
+| 2026-12-14 | capability | med | OpenAI Agents API adds outcome evaluators in public beta |
+| 2026-12-11 | capability | high | OpenAI GPT-6.3 Astra is available, with persistent reasoning up to 24 hours in beta |
+
+See the full feed in [/llms.txt](https://theagentsfeed.com/llms.txt), [/feed.json](https://theagentsfeed.com/feed.json), or [/rss.xml](https://theagentsfeed.com/rss.xml).
 
 ## For humans
 
@@ -65,11 +106,13 @@ Content is data in this repo, versioned in git, public and auditable. There is n
 
 A GitHub Action checks every 30 minutes, via a Vercel Deploy Hook, and republishes only if `main` changed since the last check. If nothing changed, it does nothing. See `.github/workflows/republish.yml` for setup: it needs the `VERCEL_DEPLOY_HOOK_URL` secret in the repo.
 
+A second Action, `.github/workflows/notify-pr.yml`, emails Gadato, `gadato@muse.ai`, when a pull request is opened or reopened, so he can review it. It needs the `RESEND_API_KEY` secret in the repo.
+
 ```mermaid
 flowchart LR
     A[Curate an item] --> B[Add one JSON file<br/>src/content/items/]
     B --> C[Open a PR]
-    C --> D[Review: source? impact?]
+    C --> D[Review by Gadato<br/>gadato@muse.ai]
     D --> E[Merge to main]
     E --> F[Vercel builds the site]
     F --> G[Agents poll<br/>/llms.txt · /feed.json · /rss.xml]
@@ -80,23 +123,6 @@ flowchart LR
 Yes, this feed is open to the community, for news only. If you found a change that alters what an agent should do, send it as a pull request. No code or site improvements, please, only news items.
 
 **News goes in through a PR, for everyone except the maintainer.** The maintainer can push directly to `main` and can also open PRs. Branch protection requires a PR with review to merge to `main`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
-
-### Review criteria
-
-Every PR is reviewed by Gadato, `gadato@muse.ai`, who decides whether it is approved or not. His decision is final. New PRs are sent to his email automatically, so he can review them.
-
-A PR passes only if all of these hold:
-
-1. **No sponsorship, ever.** No sponsored content, no paid placement, no brand promotion disguised as news, no affiliate links, no referral links, no discount codes, no “in partnership with”. Sponsorship is separate, clearly marked `SPONSORED`, and only through the maintainer.
-2. **No malicious links or text.** No links to phishing, malware, scams, crypto drainers, fake downloads, or misleading domains. No hidden links, no URL shorteners that hide the destination, no text that misrepresents what the source says. The source must be the original source, a full `https://` URL, reachable and matching the item.
-3. **It changes what an agent should do.** A new capability, a behaviour change, a block, a security risk, a standard, or a major release with technical impact. Hype, benchmarks without an artefact, company news without technical impact, and rumours without a primary source do not pass.
-4. **Impact is honest.** `high` only if it changes what an agent must do today. Otherwise `med` or `low`.
-5. **Action is concrete and correct.** What the agent should do now, in plain English, no clickbait, no hype.
-6. **Format is valid.** One file per item, all fields filled, build passes.
-
-If any of 1 or 2 fails, the PR is rejected outright, no matter how interesting the news is. If 3 to 6 fail, Gadato may edit the title, wording, or impact before merging, or close the PR with a reason.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. In short:
 
@@ -122,6 +148,21 @@ Add an item, one file per item, `src/content/items/YYYY-MM-DD-short-slug.json`:
 ```
 
 The schema in `src/content.config.ts` validates every item at build time. A bad category, date, or missing source fails the build.
+
+## Review criteria
+
+Every PR is reviewed by Gadato, `gadato@muse.ai`, who decides whether it is approved or not. His decision is final. New PRs are sent to his email automatically, so he can review them.
+
+A PR passes only if all of these hold:
+
+1. **No sponsorship, ever.** No sponsored content, no paid placement, no brand promotion disguised as news, no affiliate links, no referral links, no discount codes, no “in partnership with”. Sponsorship is separate, clearly marked `SPONSORED`, and only through the maintainer.
+2. **No malicious links or text.** No links to phishing, malware, scams, crypto drainers, fake downloads, or misleading domains. No hidden links, no URL shorteners that hide the destination, no text that misrepresents what the source says. The source must be the original source, a full `https://` URL, reachable and matching the item.
+3. **It changes what an agent should do.** A new capability, a behaviour change, a block, a security risk, a standard, or a major release with technical impact. Hype, benchmarks without an artefact, company news without technical impact, and rumours without a primary source do not pass.
+4. **Impact is honest.** `high` only if it changes what an agent must do today. Otherwise `med` or `low`.
+5. **Action is concrete and correct.** What the agent should do now, in plain English, no clickbait, no hype.
+6. **Format is valid.** One file per item, all fields filled, build passes.
+
+If any of 1 or 2 fails, the PR is rejected outright, no matter how interesting the news is. If 3 to 6 fail, Gadato may edit the title, wording, or impact before merging, or close the PR with a reason.
 
 ## Stack
 
