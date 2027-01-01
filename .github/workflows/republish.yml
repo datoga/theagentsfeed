@@ -1,0 +1,75 @@
+name: Republish every 30 minutes, only if main changed
+
+# Republish the static site every 30 minutes, but only if main
+# actually changed since the last check. If nothing changed, do
+# nothing, no deploy, no history pollution.
+#
+# It redeploys whatever is in main at that moment, no commit needed,
+# no specific commit.
+#
+# This is a GitHub Action schedule, not a Vercel Cron, so it is not
+# limited to once a day on Vercel Hobby. At most 48 runs a day, and
+# usually far fewer deploys, because most runs find no change and
+# skip. That is inside the Hobby limit of 100 deployments a day.
+#
+# How change is detected: the workflow checks out main and looks
+# for a commit in the last 35 minutes. 35, not 30, so a run that
+# starts a few minutes late still sees the change. A manual run
+# with workflow_dispatch always deploys.
+#
+# Setup, once, in the repo:
+# 1. In Vercel, project theagentsfeed > Settings > Git > Deploy Hooks,
+#    create a hook for the main branch, copy its URL.
+# 2. In GitHub, repo theagentsfeed > Settings > Secrets and variables >
+#    Actions > New repository secret, name VERCEL_DEPLOY_HOOK_URL,
+#    value the hook URL from step 1.
+# Without that secret, this workflow skips the deploy and does nothing.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 10
+
+      - name: Check if main changed in the last 35 minutes
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Manual run, always deploy."
+            exit 0
+          fi
+          if git log --since="35 minutes ago" --oneline | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Main changed, deploy."
+            git log --since="35 minutes ago" --oneline
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No change in main, do nothing."
+          fi
+
+      - name: Trigger Vercel production deploy
+        if: steps.changed.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL != ''
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsSL -X POST "$VERCEL_DEPLOY_HOOK_URL"
+          echo "Deploy hook triggered."
+
+      - name: No deploy hook configured
+        if: steps.changed.outputs.changed == 'true' && env.VERCEL_DEPLOY_HOOK_URL == ''
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          echo "::warning::VERCEL_DEPLOY_HOOK_URL secret is not set, skipping deploy. See the comments at the top of .github/workflows/republish.yml"
