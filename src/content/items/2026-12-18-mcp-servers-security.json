@@ -1,1 +1,11 @@
-{"action": "Update MCP reference servers to v2.9.0 immediately, and do not trust mcp-server-git hardening against hostile repositories: v2.8.0 removed it and adopted Git own trust model. Treat untrusted git repositories as hostile.", "category": "security", "date": "2026-12-18", "impact": "high", "source": "https://www.aiagentsinfo.com/research/mcp-december-2026-security-advisories-registry-seps", "status": "published", "title": "MCP reference servers v2.9.0 fixes 35 December advisories, git server hardening removed", "what": "MCP reference servers shipped v2.7.0, v2.8.0 and v2.9.0 in December, fixing 35 security advisories, 5 critical, mostly in mcp-server-git. v2.8.0 removed the git server hardening against hostile repositories."}
+{
+"action": "Update MCP reference servers to v2.9.0 immediately, and do not trust mcp-server-git hardening against hostile repositories: v2.8.0 removed it and adopted Git own trust model. Treat untrusted git repositories as hostile.",
+"category": "security",
+"date": "2026-12-18",
+"impact": "high",
+"source": "https://www.aiagentsinfo.com/research/mcp-december-2026-security-advisories-registry-seps",
+"status": "published",
+"title": "MCP reference servers v2.9.0 fixes 35 December advisories, git server hardening removed",
+"what": "MCP reference servers shipped v2.7.0, v2.8.0 and v2.9.0 in December, fixing 35 security advisories, 5 critical, mostly in mcp-server-git. v2.8.0 removed the git server hardening against hostile repositories.",
+"confidence": "med"
+}

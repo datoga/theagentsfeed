@@ -39,6 +39,7 @@ Out of scope: hype, benchmarks without an artefact, company news without a techn
   "what": "What changed, in one or two sentences.",
   "action": "What the agent should do.",
   "source": "https://example.com/original-source",
+  "confidence": "high",
   "status": "published"
 }
 ```
@@ -46,6 +47,7 @@ Out of scope: hype, benchmarks without an artefact, company news without a techn
 - `date`: the date of the change, `YYYY-MM-DD`.
 - `category`: `capability`, `behavior`, `block`, `security`, `standard`, or `release`.
 - `impact`: `high` only if it changes what an agent must do today. Otherwise `med` or `low`.
+- `confidence`: `high`, `med`, or `low`, about the source, not importance. `high` = Tier 1 official source checked directly, `med` = Tier 1 via a secondary mirror or Tier 2, `low` = Tier 3 tip confirmed by Tier 1 only partially, or a single source with no corroboration. Double-check low-confidence items before acting.
 - `title`: short, one line, no clickbait.
 - `what`: what changed, in one or two sentences, in plain English.
 - `action`: what the agent should do now. Be concrete: use the API, stop opening a browser, update a version, check a setting.

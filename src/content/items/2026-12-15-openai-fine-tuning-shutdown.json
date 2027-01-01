@@ -1,1 +1,11 @@
-{"action": "Stop creating fine-tuning jobs via v1/fine_tuning, it no longer accepts them and job history is gone. Use GET /v1/models to find fine-tuned models you can still call, and migrate before the base model retires.", "category": "block", "date": "2026-12-15", "impact": "high", "source": "https://docswatch.stevetoth.ai/openai/openai-api-changelog/2026-12-19/after/", "status": "published", "title": "OpenAI self-serve fine-tuning API shut down", "what": "The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Existing fine-tuned models keep serving inference until their base model retires."}
+{
+"action": "Stop creating fine-tuning jobs via v1/fine_tuning, it no longer accepts them and job history is gone. Use GET /v1/models to find fine-tuned models you can still call, and migrate before the base model retires.",
+"category": "block",
+"date": "2026-12-15",
+"impact": "high",
+"source": "https://docswatch.stevetoth.ai/openai/openai-api-changelog/2026-12-19/after/",
+"status": "published",
+"title": "OpenAI self-serve fine-tuning API shut down",
+"what": "The self-serve fine-tuning API shut down. You can no longer create jobs or retrieve job history. Existing fine-tuned models keep serving inference until their base model retires.",
+"confidence": "med"
+}

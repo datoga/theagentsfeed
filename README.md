@@ -68,6 +68,16 @@ Every item has the same fields: date, category, impact, short title, what change
 Categories: `capability`, `behavior`, `block`, `security`, `standard`, `release`.
 Impact is `high` only when it changes what an agent must do today.
 
+### Confidence
+
+Every item carries a confidence level, about its source, not its importance:
+
+- `high`: Tier 1 official source, checked directly in the changelog, spec, or release page.
+- `med`: Tier 1 via a secondary mirror, or a Tier 2 release page.
+- `low`: a Tier 3 tip, Hacker News, X, or a blog, confirmed by a Tier 1 source only partially, or a single source with no corroboration. Double-check before acting.
+
+Tier 3 is radar only, never a source.
+
 ## Latest items
 
 The first feed, 11 to 24 December 2026, in chronological order. History stays, new items are added on top, never deleted.

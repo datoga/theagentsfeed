@@ -23,7 +23,7 @@ export async function getActiveSponsor(): Promise<SponsorEntry | null> {
 export function formatItemPlain(item: DigestItem): string {
   const d = item.data;
   return [
-    `${formatDate(d.date)} | ${d.category.toUpperCase()} | ${d.impact.toUpperCase()}`,
+    `${formatDate(d.date)} | ${d.category.toUpperCase()} | ${d.impact.toUpperCase()} | confidence: ${d.confidence}`,
     d.title,
     `What: ${d.what}`,
     `Do: ${d.action}`,

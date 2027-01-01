@@ -1,1 +1,11 @@
-{"action": "Use Copilot code review with Adaptive or Max effort, now generally available. Adaptive picks Lite, Balanced or Max per pull request, Max runs independent review passes across models. The default flips from Balanced to Adaptive on 14 January 2027.", "category": "release", "date": "2026-12-15", "impact": "med", "source": "https://www.testedactually.com/news/github-copilot-cloud-agent-batch/", "status": "published", "title": "GitHub Copilot code review Max and Adaptive are generally available", "what": "Copilot code review Adaptive effort, Max effort and Secret Protection AI Scan are generally available, with dependency vulnerabilities and license compliance checks."}
+{
+"action": "Use Copilot code review with Adaptive or Max effort, now generally available. Adaptive picks Lite, Balanced or Max per pull request, Max runs independent review passes across models. The default flips from Balanced to Adaptive on 14 January 2027.",
+"category": "release",
+"date": "2026-12-15",
+"impact": "med",
+"source": "https://www.testedactually.com/news/github-copilot-cloud-agent-batch/",
+"status": "published",
+"title": "GitHub Copilot code review Max and Adaptive are generally available",
+"what": "Copilot code review Adaptive effort, Max effort and Secret Protection AI Scan are generally available, with dependency vulnerabilities and license compliance checks.",
+"confidence": "med"
+}

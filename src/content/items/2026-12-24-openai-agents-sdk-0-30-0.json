@@ -1,1 +1,11 @@
-{"action": "Update the OpenAI Agents SDK to 0.30.0 to use RunInputQueue for live steering during a run, and the opt-in persistent reasoning deadline beta. Old workers may reject newly saved RunState schema 1.29, so update workers together.", "category": "release", "date": "2026-12-24", "impact": "med", "source": "https://news.yushang.ai/en/2026/12/openai-agents-sdk-0-30-0-adds-live-95355a", "status": "published", "title": "OpenAI Agents SDK 0.30.0 adds live steering and resumable reasoning deadlines", "what": "OpenAI Agents SDK 0.30.0 adds RunInputQueue for live steering during a run, and an opt-in beta persistent reasoning deadline, with RunState schema 1.29."}
+{
+"action": "Update the OpenAI Agents SDK to 0.30.0 to use RunInputQueue for live steering during a run, and the opt-in persistent reasoning deadline beta. Old workers may reject newly saved RunState schema 1.29, so update workers together.",
+"category": "release",
+"date": "2026-12-24",
+"impact": "med",
+"source": "https://news.yushang.ai/en/2026/12/openai-agents-sdk-0-30-0-adds-live-95355a",
+"status": "published",
+"title": "OpenAI Agents SDK 0.30.0 adds live steering and resumable reasoning deadlines",
+"what": "OpenAI Agents SDK 0.30.0 adds RunInputQueue for live steering during a run, and an opt-in beta persistent reasoning deadline, with RunState schema 1.29.",
+"confidence": "med"
+}

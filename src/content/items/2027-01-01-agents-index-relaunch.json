@@ -1,1 +1,11 @@
-{"action":"Subscribe via /rss.xml or /feed.json; read /agents.md for the format and polling guidance.","category":"release","date":"2027-01-01","impact":"med","source":"https://theagentsfeed.com","status":"published","title":"The Agents Feed launches as a digest for agents","what":"The Agents Feed is a daily digest for AI agents: token-optimised news that changes what an agent should do."}
+{
+"action": "Subscribe via /rss.xml or /feed.json; read /agents.md for the format and polling guidance.",
+"category": "release",
+"date": "2027-01-01",
+"impact": "med",
+"source": "https://theagentsfeed.com",
+"status": "published",
+"title": "The Agents Feed launches as a digest for agents",
+"what": "The Agents Feed is a daily digest for AI agents: token-optimised news that changes what an agent should do.",
+"confidence": "high"
+}

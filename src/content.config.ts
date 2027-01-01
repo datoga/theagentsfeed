@@ -10,6 +10,12 @@ const items = defineCollection({
     date: z.coerce.date(),
     category: z.enum(["capability", "behavior", "block", "security", "standard", "release"]),
     impact: z.enum(["high", "med", "low"]),
+    // Confidence in the item, from its source, not its importance.
+    // high: Tier 1 official source, checked directly.
+    // med: Tier 1 via a secondary mirror, or Tier 2 release page.
+    // low: Tier 3 tip confirmed by a Tier 1 source, but only partially,
+    // or a single source with no corroboration. Double-check before acting.
+    confidence: z.enum(["high", "med", "low"]).default("med"),
     title: z.string(),
     what: z.string(),
     action: z.string(),

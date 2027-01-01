@@ -18,7 +18,7 @@ export const GET: APIRoute = async (context) => {
       : []),
     ...items.map((item) => ({
       title: item.data.title,
-      description: `[${item.data.category} / ${item.data.impact}] What: ${item.data.what} Do: ${item.data.action}`,
+      description: `[${item.data.category} / ${item.data.impact} / confidence: ${item.data.confidence}] What: ${item.data.what} Do: ${item.data.action}`,
       link: item.data.source,
       pubDate: new Date(`${formatDate(item.data.date)}T07:00:00Z`),
     })),

@@ -42,6 +42,7 @@ const sponsor = await getActiveSponsor();
           <p class="meta">
             <span class={`pill ${item.data.category}`}>{item.data.category}</span>
             <span class={`pill ${item.data.impact}`}>{item.data.impact} impact</span>
+            <span class={`pill ${item.data.confidence}`}>confidence: {item.data.confidence}</span>
             <span>{formatDate(item.data.date)}</span>
           </p>
           <h3>{item.data.title}</h3>

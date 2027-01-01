@@ -19,7 +19,8 @@ export const GET: APIRoute = async ({ site }) => {
       title: item.data.title,
       content_text: `What: ${item.data.what}\nDo: ${item.data.action}\nSource: ${item.data.source}`,
       date_published: `${formatDate(item.data.date)}T07:00:00Z`,
-      tags: [item.data.category, item.data.impact],
+      tags: [item.data.category, item.data.impact, `confidence:${item.data.confidence}`],
+      _confidence: item.data.confidence,
     })),
   };
   return new Response(JSON.stringify(feed, null, 2), {
