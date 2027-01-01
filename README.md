@@ -127,6 +127,15 @@ One sponsor per edition, clearly marked `SPONSORED`, with no influence on rankin
 
 To sponsor, email [info@theagentsfeed.com](mailto:info@theagentsfeed.com?subject=Sponsor%20The%20Agents%20Feed) or open an issue here.
 
+## Update now, on demand
+
+The site republishes automatically every 30 minutes, only if `main` changed. To update it right now, without waiting:
+
+1. Go to [Actions > Republish](https://github.com/datoga/theagentsfeed/actions/workflows/republish.yml)
+2. Click **Run workflow**, branch `main`, **Run workflow**
+
+That triggers the Vercel Deploy Hook and redeploys whatever is in `main` at that moment. No commit needed.
+
 ## How it works
 
 Content is data in this repo, versioned in git, public and auditable. There is no database, no auth, and no backend in v1.
