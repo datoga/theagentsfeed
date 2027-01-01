@@ -1,61 +1,71 @@
-name: PR check
+name: PR check, news only
 on:
   pull_request:
     branches: [main]
 jobs:
   check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Only new news items, no edits
+        if: github.event.pull_request.user.login != 'datoga' && !endsWith(github.event.pull_request.user.login, '[bot]')
+        run: |
+          # Files changed in this PR, against main
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "Changed files: $CHANGED"
+          for f in $CHANGED; do
+            case "$f" in
+              src/content/items/*.json)
+                # Must be a new file, not an edit to an existing item
+                if git cat-file -e origin/main:"$f" 2>/dev/null; then
+                  echo "REJECTED: editing an existing news item is only allowed by the maintainer: $f"
+                  exit 1
+                fi
+                ;;
+              src/content/meta/*.json)
+                # Generated metadata: must be a new file, not an edit
+                if git cat-file -e origin/main:"$f" 2>/dev/null; then
+                  echo "REJECTED: editing existing metadata is only allowed by the maintainer: $f"
+                  exit 1
+                fi
+                ;;
+              *)
+                echo "REJECTED: community PRs may only add a news item in src/content/items/*.json, not: $f"
+                exit 1
+                ;;
+            esac
+          done
+          echo "OK: only new news items"
+      - name: Validate JSON and spam dictionary
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          banned = ["porn", "xxx", "casino", "viagra", "cialis", "crypto giveaway", "double your", "free money", "onlyfans", "escort", "betting bonus", "affiliate", "discount code", "sponsored", "buy now", "limited offer"]
+          for f in pathlib.Path("src/content/items").glob("*.json"):
+              # only check files changed in this PR, via git diff
+              import subprocess
+              changed = subprocess.run(["git","diff","--name-only","origin/main...HEAD"], capture_output=True, text=True).stdout.split()
+              if str(f) not in changed:
+                  continue
+              d = json.loads(f.read_text())
+              for field in ["date","category","impact","confidence","title","what","action","source","status"]:
+                  if field not in d:
+                      print(f"REJECTED: {f} missing field {field}"); sys.exit(1)
+              if d["category"] not in ["capability","behavior","block","security","standard","release"]:
+                  print(f"REJECTED: {f} bad category"); sys.exit(1)
+              if d["impact"] not in ["high","med","low"] or d["confidence"] not in ["high","med","low"]:
+                  print(f"REJECTED: {f} bad impact or confidence"); sys.exit(1)
+              if not d["source"].startswith("https://"):
+                  print(f"REJECTED: {f} source must be a full https:// URL"); sys.exit(1)
+              text = (d["title"] + " " + d["what"] + " " + d["action"] + " " + d["source"]).lower()
+              for word in banned:
+                  if word in text:
+                      print(f"REJECTED: {f} contains banned word: {word}"); sys.exit(1)
+          print("OK: JSON valid, no banned words")
+          PY
       - uses: actions/setup-node@v5
         with:
           node-version: 26
-      - name: Check changed items
-        run: |
-          python3 - <<'PY'
-          import json, pathlib, subprocess, sys
-          files = subprocess.check_output(
-              ["git", "diff", "--name-only", "origin/main...HEAD"],
-              text=True
-          ).splitlines()
-          items = [f for f in files if f.startswith("src/content/items/") and f.endswith(".json")]
-          if not items:
-              print("No changed items")
-              sys.exit(0)
-          required = ["title", "url", "date", "summary"]
-          for path in items:
-              data = json.loads(pathlib.Path(path).read_text())
-              missing = [k for k in required if not data.get(k)]
-              if missing:
-                  print(f"{path}: missing {missing}")
-                  sys.exit(1)
-              if len(data["summary"]) < 20:
-                  print(f"{path}: summary too short")
-                  sys.exit(1)
-          print(f"OK: {len(items)} changed items valid")
-          PY
-      - name: Check banned words
-        run: |
-          python3 - <<'PY'
-          import pathlib, subprocess, sys
-          banned = ["spam", "casino", "crypto giveaway"]
-          files = subprocess.check_output(
-              ["git", "diff", "--name-only", "origin/main...HEAD"],
-              text=True
-          ).splitlines()
-          items = [f for f in files if f.startswith("src/content/items/") and f.endswith(".json")]
-          for path in items:
-              text = pathlib.Path(path).read_text().lower()
-              for word in banned:
-                  if word in text:
-                      print(f"{path}: banned word '{word}'")
-                      sys.exit(1)
-          print("OK: no banned words")
-          PY
-      - name: Build site
-        run: npm ci && npm run build
+      - run: npm ci && npm run build
