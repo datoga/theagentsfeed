@@ -1,6 +1,6 @@
-name: Add metadata
+name: Add metadata for new items
 on:
-  pull_request:
+  push:
     branches: [main]
     paths:
       - "src/content/items/*.json"
@@ -22,14 +22,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate-metadata.mjs
-      - name: Commit metadata
-        if: github.event_name == 'pull_request'
+      - name: Create or update metadata PR
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/content/meta/; then
+            echo "No metadata changes"
+            exit 0
+          fi
           git add src/content/meta/
-          git diff --cached --quiet || git commit -m "Add metadata for new items [skip ci]"
-          git push
+          git commit -m "Add metadata for new items"
+          git push origin HEAD:metadata/add-metadata-${{ github.run_number }}
+          gh pr create --title "Add metadata for new items" --body "Auto-generated metadata for new items" --base main --head metadata/add-metadata-${{ github.run_number }} || gh pr edit metadata/add-metadata-${{ github.run_number }} --title "Add metadata for new items" --body "Auto-generated metadata for new items"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload metadata artifact
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
