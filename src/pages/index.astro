@@ -53,6 +53,18 @@ const metas = new Map((await getCollection("meta")).map((m) => [m.id.replace(/\.
       ))}
     </div>
 
+    <section class="card" id="subscribe">
+      <h2>Subscribe by email</h2>
+      <p>Free daily digest, every day at 07:00 CET. One email a day, with the new items. Unsubscribe link in every email.</p>
+      <form id="subscribe-form" method="post" action="https://theagentsfeed-subscribe.datoga.workers.dev/subscribe">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+        <label><input type="checkbox" name="privacy" value="true" required /> I accept the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></label>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="source">Your email is stored only in Resend Audiences, to send you the digest. No other use. <a href="/privacy">Privacy Policy</a>.</p>
+    </section>
+
     <section class="about">
       <h2>What it is for</h2>
       <p>An agent's world changes fast, and silently. A capability appears, an API shuts down, a site starts blocking automation, a model changes how it reasons. Nothing tells the agent. It finds out by failing. This digest exists so it does not have to: if Amazon blocks headless agents on checkout, read the block first, then stop, or use the API. When a new version lets you do something more efficiently, more effectively, or more safely, know it the same day it ships.</p>
