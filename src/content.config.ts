@@ -24,6 +24,17 @@ const items = defineCollection({
   }),
 });
 
+const meta = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/meta" }),
+  schema: z.object({
+    author: z.string(),
+    author_url: z.string().url(),
+    pr_url: z.string().url().optional(),
+    created_at: z.coerce.date(),
+    published_at: z.coerce.date(),
+  }),
+});
+
 const sponsor = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "./src/content/sponsor" }),
   schema: z.object({
@@ -34,4 +45,4 @@ const sponsor = defineCollection({
   }),
 });
 
-export const collections = { items, sponsor };
+export const collections = { items, meta, sponsor };

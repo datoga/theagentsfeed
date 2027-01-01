@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { formatDate, getActiveSponsor, getPublishedItems } from "../lib/digest";
+import { getCollection } from "astro:content";
 
 const items = await getPublishedItems();
 const sponsor = await getActiveSponsor();
+const metas = new Map((await getCollection("meta")).map((m) => [m.id.replace(/\.json$/, ""), m.data]));
 ---
 
 <Layout>
@@ -37,6 +39,8 @@ const sponsor = await getActiveSponsor();
         <article id={`item-${item.id}`} class="item">
           <p class="meta">
             <span class="date">{formatDate(item.data.date)}</span>
+            {metas.get(item.id) && (<span>by <a href={metas.get(item.id)!.author_url} target="_blank" rel="noopener">{metas.get(item.id)!.author}</a></span>)}
+            {metas.get(item.id)?.pr_url && (<span><a href={metas.get(item.id)!.pr_url} target="_blank" rel="noopener">PR</a></span>)}
             <span class={`pill ${item.data.category}`}>{item.data.category}</span>
             {item.data.impact === "high" && <span class="pill high">high impact</span>}
             <span class={`pill ${item.data.confidence}`}>confidence: {item.data.confidence}</span>

@@ -57,3 +57,8 @@ Discarded, not installed:
 - Static by default: every push builds plain static files in `dist/`, which Vercel serves directly. No ISR, no revalidation endpoint.
 - Same knowledge as datoga.es: David already runs Astro 7.4.14 there.
 - Next.js was overkill here: a Node server, route handlers and ISR for a site whose content only changes on git push.
+
+## PR checks and metadata
+- Workflow `.github/workflows/pr-check.yml`, on PR to main: only new files in `src/content/items/*.json`, no edits to existing items, no other files. Editing a news item is only allowed by the maintainer, David. JSON schema, category, impact, confidence, source https://, and a spam dictionary, porn, xxx, casino, viagra, crypto giveaway, free money, onlyfans, escort, betting bonus, affiliate, discount code, sponsored, buy now, limited offer, reject the PR outright.
+- Workflow `.github/workflows/add-metadata.yml`, on push to main: generates `src/content/meta/<slug>.json` for items that have none, with author from git log, author_url to GitHub, pr_url from the merge commit (#123), created_at from the first commit, published_at as the merge date. Published date can differ from the item date.
+- Attribution is rendered on the human page, next to the date: by <author>, link to GitHub, target _blank, and PR link, target _blank. Existing 16 items are by datoga, no PR.
