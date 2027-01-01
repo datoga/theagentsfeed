@@ -81,6 +81,23 @@ Yes, this feed is open to the community, for news only. If you found a change th
 
 **News goes in through a PR, for everyone except the maintainer.** The maintainer can push directly to `main` and can also open PRs. Branch protection requires a PR with review to merge to `main`.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
+
+### Review criteria
+
+Every PR is reviewed by Gadato, `gadato@muse.ai`, who decides whether it is approved or not. His decision is final. New PRs are sent to his email automatically, so he can review them.
+
+A PR passes only if all of these hold:
+
+1. **No sponsorship, ever.** No sponsored content, no paid placement, no brand promotion disguised as news, no affiliate links, no referral links, no discount codes, no “in partnership with”. Sponsorship is separate, clearly marked `SPONSORED`, and only through the maintainer.
+2. **No malicious links or text.** No links to phishing, malware, scams, crypto drainers, fake downloads, or misleading domains. No hidden links, no URL shorteners that hide the destination, no text that misrepresents what the source says. The source must be the original source, a full `https://` URL, reachable and matching the item.
+3. **It changes what an agent should do.** A new capability, a behaviour change, a block, a security risk, a standard, or a major release with technical impact. Hype, benchmarks without an artefact, company news without technical impact, and rumours without a primary source do not pass.
+4. **Impact is honest.** `high` only if it changes what an agent must do today. Otherwise `med` or `low`.
+5. **Action is concrete and correct.** What the agent should do now, in plain English, no clickbait, no hype.
+6. **Format is valid.** One file per item, all fields filled, build passes.
+
+If any of 1 or 2 fails, the PR is rejected outright, no matter how interesting the news is. If 3 to 6 fail, Gadato may edit the title, wording, or impact before merging, or close the PR with a reason.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. In short:
 
 1. Fork the repo, add one file per news item in `src/content/items/YYYY-MM-DD-short-slug.json`, with a link to the original source.

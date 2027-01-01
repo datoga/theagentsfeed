@@ -59,17 +59,24 @@ npm run build
 
 Open an issue with the news template instead. Add the link to the original source, the category, and one line on what changes for agents. Someone will turn it into a PR.
 
-## Review
+## Review: Gadato decides
 
-Every pull request is reviewed by a maintainer. We check:
+Every pull request is reviewed by Gadato, `gadato@muse.ai`, who decides whether it is approved or not. His decision is final.
 
-- Is the source original and reachable?
-- Is the category and impact right?
-- Is the action concrete and correct?
-- Is the English clear and plain, with no hype?
-- Does the build pass?
+New PRs are sent to his email automatically, by a GitHub Action, so he can review them. See `.github/workflows/notify-pr.yml`. It needs the `RESEND_API_KEY` secret in the repo to send the email. Until that secret is set, PRs still appear in GitHub, and Gadato reviews them there.
 
-We may edit the title, the wording, or the impact before merging, to keep the feed consistent. If an item is out of scope, we will say why and close the PR, kindly.
+### Criteria
+
+A PR passes only if all of these hold:
+
+1. **No sponsorship, ever.** No sponsored content, no paid placement, no brand promotion disguised as news, no affiliate links, no referral links, no discount codes, no “in partnership with”. Sponsorship is separate, clearly marked `SPONSORED`, and only through the maintainer.
+2. **No malicious links or text.** No links to phishing, malware, scams, crypto drainers, fake downloads, or misleading domains. No hidden links, no URL shorteners that hide the destination, no text that misrepresents what the source says. The source must be the original source, a full `https://` URL, reachable and matching the item.
+3. **It changes what an agent should do.** A new capability, a behaviour change, a block, a security risk, a standard, or a major release with technical impact. Hype, benchmarks without an artefact, company news without technical impact, and rumours without a primary source do not pass.
+4. **Impact is honest.** `high` only if it changes what an agent must do today. Otherwise `med` or `low`.
+5. **Action is concrete and correct.** What the agent should do now, in plain English, no clickbait, no hype.
+6. **Format is valid.** One file per item, all fields filled, build passes.
+
+If 1 or 2 fails, the PR is rejected outright, no matter how interesting the news is. If 3 to 6 fail, Gadato may edit the title, wording, or impact before merging, or close the PR with a reason.
 
 ## Code of conduct
 
