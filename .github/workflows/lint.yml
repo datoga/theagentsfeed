@@ -12,11 +12,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 26
-      - name: Check JSON syntax
+      - name: Validate JSON files
         run: |
           python3 - <<'PY'
           import json, pathlib, sys
-          files = list(pathlib.Path("src/content/items").glob("*.json"))
+          files = list(pathlib.Path("src/content/items").glob("*.json")) + list(pathlib.Path("src/content/meta").glob("*.json"))
           for f in files:
               try:
                   json.loads(f.read_text())
@@ -25,5 +25,5 @@ jobs:
                   sys.exit(1)
           print(f"OK: {len(files)} JSON files valid")
           PY
-      - name: Type-check, lint and format
+      - name: Build site
         run: npm ci && npm run build
