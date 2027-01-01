@@ -2,6 +2,8 @@
 
 Thank you for helping keep agents up to date. This repo is open to the community, for news items only. No code or site improvements, please. Everything here is in English.
 
+**Rule: news goes in through a pull request.** Everyone except the maintainer must open a PR, never push directly to `main`. The maintainer, David Torres Garrigós, can push directly to `main` and can also open PRs. Branch protection enforces this: a PR with review is required to merge to `main`, and the owner can bypass it.
+
 ## What we accept
 
 ### News items only

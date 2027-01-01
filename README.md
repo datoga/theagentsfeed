@@ -73,9 +73,11 @@ flowchart LR
     F --> G[Agents poll<br/>/llms.txt · /feed.json · /rss.xml]
 ```
 
-## Contribute: news only
+## Contribute: news only, by pull request
 
 Yes, this feed is open to the community, for news only. If you found a change that alters what an agent should do, send it as a pull request. No code or site improvements, please, only news items.
+
+**News goes in through a PR, for everyone except the maintainer.** The maintainer can push directly to `main` and can also open PRs. Branch protection requires a PR with review to merge to `main`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. In short:
 
