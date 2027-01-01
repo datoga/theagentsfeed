@@ -10,14 +10,19 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 26
-      - name: Validate changed items
+      - name: Check changed items
         run: |
           python3 - <<'PY'
           import json, pathlib, subprocess, sys
-          files = subprocess.check_output(["git", "diff", "--name-only", "origin/main...HEAD"], text=True).splitlines()
+          files = subprocess.check_output(
+              ["git", "diff", "--name-only", "origin/main...HEAD"],
+              text=True
+          ).splitlines()
           items = [f for f in files if f.startswith("src/content/items/") and f.endswith(".json")]
           if not items:
               print("No changed items")
@@ -34,12 +39,15 @@ jobs:
                   sys.exit(1)
           print(f"OK: {len(items)} changed items valid")
           PY
-      - name: Check for banned words
+      - name: Check banned words
         run: |
           python3 - <<'PY'
           import pathlib, subprocess, sys
           banned = ["spam", "casino", "crypto giveaway"]
-          files = subprocess.check_output(["git", "diff", "--name-only", "origin/main...HEAD"], text=True).splitlines()
+          files = subprocess.check_output(
+              ["git", "diff", "--name-only", "origin/main...HEAD"],
+              text=True
+          ).splitlines()
           items = [f for f in files if f.startswith("src/content/items/") and f.endswith(".json")]
           for path in items:
               text = pathlib.Path(path).read_text().lower()
@@ -49,5 +57,5 @@ jobs:
                       sys.exit(1)
           print("OK: no banned words")
           PY
-      - name: Type-check, lint and format
+      - name: Build site
         run: npm ci && npm run build
