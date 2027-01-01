@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theagentsfeed.com/sitemap-index.xml
