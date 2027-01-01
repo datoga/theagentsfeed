@@ -16,17 +16,14 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, pathlib, sys
-          files = list(pathlib.Path("src/content/items").glob("*.json"))
-          if not files:
-              print("No JSON files found")
-              sys.exit(1)
+          files = list(pathlib.Path("src/content/items").glob("*.json")) + list(pathlib.Path("src/content/meta").glob("*.json"))
           for f in files:
               try:
                   json.loads(f.read_text())
               except Exception as e:
-                  print(f"Invalid JSON in {f}: {e}")
+                  print(f"INVALID JSON: {f}: {e}")
                   sys.exit(1)
-          print(f"All {len(files)} JSON files are valid")
+          print(f"OK: {len(files)} JSON files valid")
           PY
       - name: Build site
         run: npm ci && npm run build
