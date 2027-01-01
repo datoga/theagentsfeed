@@ -1,0 +1,45 @@
+name: Notify Gadato of new PRs
+
+# When a pull request is opened or reopened, email Gadato,
+# gadato@muse.ai, so he can review it against the criteria in
+# README.md and CONTRIBUTING.md. He decides whether it is approved
+# or not. His decision is final.
+#
+# Setup, once, in the repo:
+# 1. In Resend, create an API key, and add it as a repository secret
+#    named RESEND_API_KEY in GitHub, Settings > Secrets and variables
+#    > Actions.
+# 2. Until theagentsfeed.com is verified in Resend, the sender is
+#    onboarding@resend.dev, the Resend test sender. After the domain
+#    is verified, change the from address to
+#    info@theagentsfeed.com.
+# Without RESEND_API_KEY, this workflow skips sending and does nothing.
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Email Gadato about the new PR
+        if: env.RESEND_API_KEY != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          curl -fsSL -X POST https://api.resend.com/emails \
+            -H "Authorization: Bearer $RESEND_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"from\": \"The Agents Feed <onboarding@resend.dev>\", \"to\": [\"gadato@muse.ai\"], \"subject\": \"New PR to review: #${{ github.event.pull_request.number }} ${{ github.event.pull_request.title }}\", \"text\": \"New pull request to review against the criteria in README.md.\n\nPR: ${{ github.event.pull_request.html_url }}\nAuthor: ${{ github.event.pull_request.user.login }}\nTitle: ${{ github.event.pull_request.title }}\n\nReviewer: Gadato, gadato@muse.ai. Main criteria: no sponsorship, no malicious links or text.\"}"
+          echo "Notification email sent to Gadato."
+      - name: No Resend key configured
+        if: env.RESEND_API_KEY == ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          echo "::warning::RESEND_API_KEY secret is not set, skipping PR notification email. See the comments at the top of .github/workflows/notify-pr.yml"
