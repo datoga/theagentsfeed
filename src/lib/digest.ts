@@ -5,6 +5,10 @@ export type DigestItem = CollectionEntry<"items">;
 export type DigestMeta = CollectionEntry<"meta">["data"];
 export type SponsorEntry = CollectionEntry<"sponsor">;
 
+// The item announcing the launch of the feed itself. It was the first one
+// generated, so it always goes last in the list.
+export const LAUNCH_ITEM_ID = "2027-01-01-agents-index-relaunch";
+
 export function formatDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
@@ -27,6 +31,11 @@ export async function getPublishedItems(): Promise<DigestItem[]> {
   return all
     .filter((item) => item.data.status === "published")
     .sort((a, b) => {
+      // The launch item is the first one ever generated, so it goes last,
+      // at the bottom of the history, even though it shares the 2027-01-01
+      // publication date with the rest of the first batch.
+      if (a.id === LAUNCH_ITEM_ID) return 1;
+      if (b.id === LAUNCH_ITEM_ID) return -1;
       const pa = getPublishedDate(a, metas.get(a.id)).getTime();
       const pb = getPublishedDate(b, metas.get(b.id)).getTime();
       if (pb !== pa) return pb - pa;
