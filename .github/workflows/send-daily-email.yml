@@ -8,19 +8,38 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 26
       - run: node scripts/send-daily-email.mjs
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_AUDIENCE_ID: ${{ secrets.RESEND_AUDIENCE_ID }}
-      - name: Commit last send date
+      # The state file must NOT be pushed straight to main: branch protection
+      # requires a PR ("GH006: Protected branch update failed"). Same pattern
+      # as the metadata workflow: push to a branch, open a PR, and let the
+      # news-watch job auto-merge it when checks are green.
+      - name: Open or update last-send PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B meta/email-last-send
           git add docs/email-last-send.json
-          git diff --cached --quiet || git commit -m "Update last email send date [skip ci]"
-          git push
+          if git diff --cached --quiet; then
+            echo "No last-send change."
+            exit 0
+          fi
+          git commit -m "Update last email send date"
+          git push --force origin meta/email-last-send
+          if [ -z "$(gh pr list --head meta/email-last-send --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head meta/email-last-send \
+              --title "Update last email send date" \
+              --body "State file updated by the Send daily email workflow. Merged automatically by the news-watch job when checks are green."
+          else
+            echo "Last-send PR already open, updated by the push."
+          fi
