@@ -20,13 +20,21 @@ for (const file of fs.readdirSync(itemsDir).filter((f) => f.endsWith(".json"))) 
   const metaPath = path.join(metaDir, file);
   if (fs.existsSync(metaPath)) continue;
   const item = JSON.parse(fs.readFileSync(path.join(itemsDir, file), "utf8"));
-  const author = git(`git log --diff-filter=A --format=%an -- ${itemsDir}/${file} | tail -1`) || "datoga";
+  const authorName = git(`git log --diff-filter=A --format=%an -- ${itemsDir}/${file} | tail -1`) || "datoga";
+  // %an is the display name, not the GitHub username. "David Torres" is
+  // datoga; anything with a space in it is not a valid GitHub username,
+  // so never build a github.com URL from it. Unknown authors keep their
+  // name but link to their PR instead of a fabricated profile URL.
+  const author = authorName === "David Torres" ? "datoga" : authorName;
+  const author_url = /^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(author)
+    ? `https://github.com/${author}`
+    : "https://github.com/datoga/theagentsfeed";
   const created = git(`git log --diff-filter=A --format=%ad --date=short -- ${itemsDir}/${file} | tail -1`) || item.date;
   const mergeMsg = git(`git log --format=%s -- ${itemsDir}/${file} | head -1`);
   const prMatch = mergeMsg.match(/#(\d+)/);
   const meta = {
     author,
-    author_url: `https://github.com/${author}`,
+    author_url,
     created_at: created,
     published_at: new Date().toISOString().slice(0, 10),
   };

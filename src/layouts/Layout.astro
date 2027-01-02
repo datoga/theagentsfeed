@@ -35,7 +35,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://theagentsfe
     {import.meta.env.PUBLIC_GA_ID && (<><script async src={`https://www.googletagmanager.com/gtag/js?id=${import.meta.env.PUBLIC_GA_ID}`}></script><script define:vars={{gaId: import.meta.env.PUBLIC_GA_ID}}>{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${gaId}');`}</script></>)}
     <link rel="alternate" type="application/rss+xml" title="The Agents Feed" href="/rss.xml" />
     <link rel="alternate" type="application/json" title="The Agents Feed" href="/feed.json" />
-    <style>
+    <style is:global>
+      /* Global on purpose: the page content comes through <slot /> from
+         index.astro / agents.astro, and a scoped <style> only matches the
+         layout's own header/footer. Scoped selectors never matched the
+         slotted items, so the page rendered unstyled except the header. */
       :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --accent:#0b5fff; --orange:#ff6b35; --bg:#fff; --soft:#f9fafb; --radius:14px; }
       @media (prefers-color-scheme: dark) { :root { --ink:#f3f4f6; --muted:#9ca3af; --line:#374151; --accent:#60a5fa; --bg:#111827; --soft:#1f2937; } header.top { background:rgba(17,24,39,.92); } article.item { border-color:var(--line); } }
       * { box-sizing:border-box; }
