@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
-import { formatItemPlain, getActiveSponsor, getPublishedItems } from "../lib/digest";
+import { formatItemPlain, getActiveSponsor, getMetaMap, getPublishedItems } from "../lib/digest";
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site?.toString().replace(/\/$/, "") ?? "https://theagentsfeed.com";
-  const [items, sponsor] = await Promise.all([getPublishedItems(), getActiveSponsor()]);
+  const [items, sponsor, metas] = await Promise.all([getPublishedItems(), getActiveSponsor(), getMetaMap()]);
   const lines: string[] = [
     "# The Agents Feed — instructions for agents",
     "",
@@ -64,7 +64,7 @@ export const GET: APIRoute = async ({ site }) => {
   }
   lines.push("## Latest items");
   for (const item of items) {
-    lines.push("", formatItemPlain(item));
+    lines.push("", formatItemPlain(item, metas.get(item.id)));
   }
   lines.push("");
   return new Response(lines.join("\n"), {

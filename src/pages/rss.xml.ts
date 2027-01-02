@@ -1,10 +1,9 @@
 import type { APIRoute } from "astro";
 import rss from "@astrojs/rss";
-import { formatDate, getActiveSponsor, getPublishedItems } from "../lib/digest";
+import { formatDate, getActiveSponsor, getMetaMap, getPublishedDate, getPublishedItems } from "../lib/digest";
 
 export const GET: APIRoute = async (context) => {
-  const items = await getPublishedItems();
-  const sponsor = await getActiveSponsor();
+  const [items, sponsor, metas] = await Promise.all([getPublishedItems(), getActiveSponsor(), getMetaMap()]);
   const all = [
     ...(sponsor
       ? [
@@ -20,7 +19,7 @@ export const GET: APIRoute = async (context) => {
       title: item.data.title,
       description: `[${item.data.category} / ${item.data.impact} / confidence: ${item.data.confidence}] What: ${item.data.what} Do: ${item.data.action}`,
       link: item.data.source,
-      pubDate: new Date(`${formatDate(item.data.date)}T07:00:00Z`),
+      pubDate: new Date(`${formatDate(getPublishedDate(item, metas.get(item.id)))}T07:00:00Z`),
     })),
   ];
   return rss({

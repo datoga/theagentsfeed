@@ -38,7 +38,7 @@ const metas = new Map((await getCollection("meta")).map((m) => [m.id.replace(/\.
       {items.map((item) => (
         <article id={`item-${item.id}`} class="item">
           <p class="meta">
-            <span class="date">{formatDate(item.data.date)}</span>
+            <span class="date">{formatDate(metas.get(item.id)?.published_at ?? item.data.date)}</span>
             {metas.get(item.id) && (<span>by <a href={metas.get(item.id)!.author_url} target="_blank" rel="noopener">{metas.get(item.id)!.author}</a></span>)}
             {metas.get(item.id)?.pr_url && (<span><a href={metas.get(item.id)!.pr_url} target="_blank" rel="noopener">PR</a></span>)}
             <span class={`pill ${item.data.category}`}>{item.data.category}</span>

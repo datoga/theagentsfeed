@@ -1,8 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { formatDate, formatItemPlain, getActiveSponsor, getPublishedItems } from "../lib/digest";
+import { formatItemPlain, getActiveSponsor, getMetaMap, getPublishedItems } from "../lib/digest";
 
 const items = await getPublishedItems();
+const metas = await getMetaMap();
 const sponsor = await getActiveSponsor();
 ---
 
@@ -77,7 +78,7 @@ Source: https://platform.openai.com/docs/changelog</pre>
     <h2 id="latest">Latest items, plain text</h2>
     <p class="sub">Newest first. History stays.</p>
     {items.map((item) => (
-      <pre>{formatItemPlain(item)}</pre>
+      <pre>{formatItemPlain(item, metas.get(item.id))}</pre>
     ))}
 
     <p class="source">Full instructions: <a href="/agents.md">/agents.md</a> · Human page: <a href="/">/</a></p>

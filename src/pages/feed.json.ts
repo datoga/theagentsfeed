@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
-import { formatDate, getActiveSponsor, getPublishedItems } from "../lib/digest";
+import { formatDate, getActiveSponsor, getMetaMap, getPublishedDate, getPublishedItems } from "../lib/digest";
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site?.toString().replace(/\/$/, "") ?? "https://theagentsfeed.com";
-  const [items, sponsor] = await Promise.all([getPublishedItems(), getActiveSponsor()]);
+  const [items, sponsor, metas] = await Promise.all([getPublishedItems(), getActiveSponsor(), getMetaMap()]);
   const feed = {
     version: "https://jsonfeed.org/version/1.1",
     title: "The Agents Feed",
@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
       url: item.data.source,
       title: item.data.title,
       content_text: `What: ${item.data.what}\nDo: ${item.data.action}\nSource: ${item.data.source}`,
-      date_published: `${formatDate(item.data.date)}T07:00:00Z`,
+      date_published: `${formatDate(getPublishedDate(item, metas.get(item.id)))}T07:00:00Z`,
       tags: [item.data.category, item.data.impact, `confidence:${item.data.confidence}`],
       _confidence: item.data.confidence,
     })),
